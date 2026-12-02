@@ -1,0 +1,146 @@
+code,score_app,idRegion,idWilaya,idPrefProv,idSousPref,idCommune,region,wilaya,prefProv,sousPref,commune,ICDL,compEdu,compSante,compEco,compHabitat,compSSoc,compNVie,cp
+01.051.13.23,1.0,609,5,266,,993,Taza - Al Hoceima - Taounate,Taza - Al Hoceima - Taounate,Al Hoceima,,Tifarouine,0.502,0.705,0.468,0.463,0.276,0.524,0.552,051
+01.051.13.19,1.0,609,5,266,,976,Taza - Al Hoceima - Taounate,Taza - Al Hoceima - Taounate,Al Hoceima,,Nekkour,0.587,0.652,0.452,0.118,0.262,0.468,0.528,051
+01.051.13.17,1.0,609,5,266,,1002,Taza - Al Hoceima - Taounate,Taza - Al Hoceima - Taounate,Al Hoceima,,Louta,0.6,0.725,0.423,0.026,0.212,0.494,0.517,051
+01.051.13.13,1.0,609,5,266,,977,Taza - Al Hoceima - Taounate,Taza - Al Hoceima - Taounate,Al Hoceima,,Imrabten,0.615,0.617,0.421,0.117,0.233,0.372,0.548,051
+01.051.13.11,1.0,609,5,266,,999,Taza - Al Hoceima - Taounate,Taza - Al Hoceima - Taounate,Al Hoceima,,Chakrane,0.401,0.834,0.455,0.583,0.402,0.614,0.703,051
+01.051.13.05,1.0,609,5,266,,971,Taza - Al Hoceima - Taounate,Taza - Al Hoceima - Taounate,Al Hoceima,,Arbaa Taourirt,0.493,0.693,0.39,0.452,0.385,0.55,0.573,051
+01.051.13.03,1.0,609,5,266,,969,Taza - Al Hoceima - Taounate,Taza - Al Hoceima - Taounate,Al Hoceima,,Ait Youssef Ou Ali,0.667,0.564,0.41,0.038,0.175,0.376,0.433,051
+01.051.11.25,1.0,609,5,266,,994,Taza - Al Hoceima - Taounate,Taza - Al Hoceima - Taounate,Al Hoceima,,Zaouiat Sidi Abdelkader,0.56,0.731,0.435,0.048,0.343,0.55,0.532,051
+01.051.11.21,1.0,609,5,266,,972,Taza - Al Hoceima - Taounate,Taza - Al Hoceima - Taounate,Al Hoceima,,Rouadi,0.541,0.6,0.511,0.315,0.292,0.488,0.55,051
+01.051.11.15,1.0,609,5,266,,973,Taza - Al Hoceima - Taounate,Taza - Al Hoceima - Taounate,Al Hoceima,,Izemmouren,0.681,0.478,0.463,0.045,0.183,0.293,0.449,051
+01.051.11.09,1.0,609,5,266,,987,Taza - Al Hoceima - Taounate,Taza - Al Hoceima - Taounate,Al Hoceima,,Bni Hadifa,0.64,0.566,0.458,0.167,0.245,0.281,0.445,051
+01.051.11.01,1.0,609,5,266,,968,Taza - Al Hoceima - Taounate,Taza - Al Hoceima - Taounate,Al Hoceima,,Ait Kamra,0.66,0.536,0.344,0.128,0.186,0.369,0.479,051
+01.051.09.25,1.0,609,5,266,,992,Taza - Al Hoceima - Taounate,Taza - Al Hoceima - Taounate,Al Hoceima,,Tamsaout,0.461,0.668,0.466,0.746,0.312,0.547,0.499,051
+01.051.09.23,1.0,609,5,266,,991,Taza - Al Hoceima - Taounate,Taza - Al Hoceima - Taounate,Al Hoceima,,Taghzout,0.509,0.576,0.499,0.555,0.319,0.545,0.455,051
+01.051.09.17,1.0,609,5,266,,1003,Taza - Al Hoceima - Taounate,Taza - Al Hoceima - Taounate,Al Hoceima,,Moulay Ahmed Cherif,0.502,0.606,0.395,0.688,0.288,0.537,0.476,051
+01.051.09.15,1.0,609,5,266,,1001,Taza - Al Hoceima - Taounate,Taza - Al Hoceima - Taounate,Al Hoceima,,Ketama,0.527,0.581,0.472,0.573,0.236,0.506,0.468,051
+01.051.09.13,1.0,609,5,266,,974,Taza - Al Hoceima - Taounate,Taza - Al Hoceima - Taounate,Al Hoceima,,Issaguen,0.568,0.543,0.492,0.315,0.287,0.472,0.484,051
+01.051.09.09,1.0,609,5,266,,982,Taza - Al Hoceima - Taounate,Taza - Al Hoceima - Taounate,Al Hoceima,,Bni Bouchibet,0.483,0.657,0.4,0.616,0.383,0.53,0.517,051
+01.051.09.01,1.0,609,5,266,,1000,Taza - Al Hoceima - Taounate,Taza - Al Hoceima - Taounate,Al Hoceima,,Abdelghaya Souahel,0.5,0.605,0.363,0.752,0.249,0.568,0.467,051
+01.051.07.27,1.0,609,5,266,,995,Taza - Al Hoceima - Taounate,Taza - Al Hoceima - Taounate,Al Hoceima,,Zarkt,0.524,0.62,0.461,0.443,0.334,0.518,0.484,051
+01.051.07.21,1.0,609,5,266,,998,Taza - Al Hoceima - Taounate,Taza - Al Hoceima - Taounate,Al Hoceima,,Sidi Bouzineb,0.457,0.676,0.478,0.636,0.415,0.522,0.531,051
+01.051.07.19,1.0,609,5,266,,997,Taza - Al Hoceima - Taounate,Taza - Al Hoceima - Taounate,Al Hoceima,,Sidi Boutmim,0.622,0.556,0.441,0.124,0.312,0.375,0.458,051
+01.051.07.11,1.0,609,5,266,,985,Taza - Al Hoceima - Taounate,Taza - Al Hoceima - Taounate,Al Hoceima,,Bni Bounsar,0.507,0.587,0.434,0.569,0.349,0.531,0.489,051
+01.051.07.07,1.0,609,5,266,,979,Taza - Al Hoceima - Taounate,Taza - Al Hoceima - Taounate,Al Hoceima,,Bni Bchir,0.427,0.611,0.438,0.873,0.477,0.538,0.503,051
+01.051.07.05,1.0,609,5,266,,989,Taza - Al Hoceima - Taounate,Taza - Al Hoceima - Taounate,Al Hoceima,,Bni Ammart,0.521,0.592,0.491,0.468,0.371,0.475,0.475,051
+01.051.07.03,1.0,609,5,266,,980,Taza - Al Hoceima - Taounate,Taza - Al Hoceima - Taounate,Al Hoceima,,Bni Ahmed Imoukzan,0.473,0.644,0.458,0.609,0.415,0.534,0.501,051
+01.051.03.07,1.0,609,5,266,,996,Taza - Al Hoceima - Taounate,Taza - Al Hoceima - Taounate,Al Hoceima,,Senada,0.462,0.611,0.434,0.559,0.295,0.773,0.555,051
+01.051.03.05,1.0,609,5,266,,986,Taza - Al Hoceima - Taounate,Taza - Al Hoceima - Taounate,Al Hoceima,,Bni Gmil Maksouline,0.471,0.691,0.369,0.73,0.293,0.587,0.507,051
+01.051.03.03,1.0,609,5,266,,981,Taza - Al Hoceima - Taounate,Taza - Al Hoceima - Taounate,Al Hoceima,,Bni Gmil,0.514,0.624,0.355,0.682,0.255,0.537,0.461,051
+01.051.03.01,1.0,609,5,266,,984,Taza - Al Hoceima - Taounate,Taza - Al Hoceima - Taounate,Al Hoceima,,Bni Boufrah,0.551,0.558,0.427,0.475,0.275,0.492,0.465,051
+01.051.11.07,0.91,609,5,266,,988,Taza - Al Hoceima - Taounate,Taza - Al Hoceima - Taounate,Al Hoceima,,Bni Abdallah,0.558,0.69,0.442,0.152,0.241,0.509,0.614,051
+01.051.01.03,0.88,609,5,266,,983,Taza - Al Hoceima - Taounate,Taza - Al Hoceima - Taounate,Al Hoceima,,Bni Bouayach (Mun.),0.743,0.494,0.314,0.036,0.167,0.155,0.378,051
+01.051.01.01,0.86,609,5,266,,975,Taza - Al Hoceima - Taounate,Taza - Al Hoceima - Taounate,Al Hoceima,,Al Hoceima (Mun.),0.797,0.39,0.319,0.03,0.177,0.027,0.276,051
+01.051.01.07,0.84,609,5,266,,990,Taza - Al Hoceima - Taounate,Taza - Al Hoceima - Taounate,Al Hoceima,,Targuist (Mun.),0.775,0.414,0.28,0.091,0.191,0.033,0.338,051
+01.051.01.05,0.84,609,5,266,,978,Taza - Al Hoceima - Taounate,Taza - Al Hoceima - Taounate,Al Hoceima,,Imzouren (Mun.),0.757,0.524,0.293,0.047,0.166,0.073,0.352,051
+01.051.01.09,0.77,609,5,266,,970,Taza - Al Hoceima - Taounate,Taza - Al Hoceima - Taounate,Al Hoceima,,Ajdir (Mun.),0.741,0.415,0.314,0.018,0.181,0.286,0.34,051
+01.151.11.05,1.0,621,18,321,,2135,Tanger - Tétouan,Tétouan,Chefchaouen,,Bni Selmane,0.503,0.662,0.349,0.76,0.221,0.507,0.48,151
+01.151.11.03,1.0,621,18,321,,2139,Tanger - Tétouan,Tétouan,Chefchaouen,,Bni Mansour,0.478,0.736,0.362,0.663,0.245,0.581,0.547,151
+01.151.09.19,1.0,621,18,321,,2150,Tanger - Tétouan,Tétouan,Chefchaouen,,Ouaouzgane,0.447,0.648,0.415,0.775,0.38,0.552,0.549,151
+01.151.09.17,1.0,621,18,321,,2148,Tanger - Tétouan,Tétouan,Chefchaouen,,M'tioua,0.567,0.575,0.355,0.573,0.238,0.392,0.466,151
+01.151.09.11,1.0,621,18,321,,2136,Tanger - Tétouan,Tétouan,Chefchaouen,,Bni Smih,0.446,0.664,0.36,0.809,0.277,0.666,0.546,151
+01.151.09.09,1.0,621,18,321,,2134,Tanger - Tétouan,Tétouan,Chefchaouen,,Bni Rzine,0.505,0.551,0.397,0.715,0.266,0.543,0.497,151
+01.151.09.01,1.0,621,18,321,,2126,Tanger - Tétouan,Tétouan,Chefchaouen,,Amtar,0.492,0.712,0.341,0.614,0.233,0.604,0.545,151
+01.151.07.13,1.0,621,18,321,,2141,Tanger - Tétouan,Tétouan,Chefchaouen,,Tizgane,0.52,0.619,0.367,0.632,0.215,0.495,0.549,151
+01.151.07.11,1.0,621,18,321,,2140,Tanger - Tétouan,Tétouan,Chefchaouen,,Tassift,0.493,0.693,0.372,0.598,0.25,0.558,0.57,151
+01.151.07.09,1.0,621,18,321,,2142,Tanger - Tétouan,Tétouan,Chefchaouen,,Talambote,0.504,0.672,0.396,0.536,0.25,0.533,0.585,151
+01.151.07.07,1.0,621,18,321,,2123,Tanger - Tétouan,Tétouan,Chefchaouen,,Steha,0.548,0.588,0.333,0.55,0.254,0.467,0.52,151
+01.151.07.01,1.0,621,18,321,,2132,Tanger - Tétouan,Tétouan,Chefchaouen,,Bni Bouzra,0.562,0.726,0.379,0.24,0.233,0.49,0.562,151
+01.151.06.21,1.0,621,18,321,,2149,Tanger - Tétouan,Tétouan,Chefchaouen,,Oued Malha,0.497,0.691,0.403,0.5,0.31,0.598,0.515,151
+01.151.06.15,1.0,621,18,321,,2125,Tanger - Tétouan,Tétouan,Chefchaouen,,Mansoura,0.507,0.604,0.351,0.645,0.321,0.563,0.477,151
+01.151.06.07,1.0,621,18,321,,2131,Tanger - Tétouan,Tétouan,Chefchaouen,,Bni Ahmed Gharbia,0.532,0.63,0.391,0.442,0.293,0.542,0.507,151
+01.151.06.05,1.0,621,18,321,,2130,Tanger - Tétouan,Tétouan,Chefchaouen,,Bni Ahmed Cherqia,0.544,0.57,0.376,0.407,0.299,0.57,0.517,151
+01.151.05.15,1.0,621,18,321,,2144,Tanger - Tétouan,Tétouan,Chefchaouen,,Tanaqoub,0.504,0.583,0.396,0.699,0.301,0.483,0.514,151
+01.151.05.13,1.0,621,18,321,,2147,Tanger - Tétouan,Tétouan,Chefchaouen,,Laghdir,0.529,0.577,0.376,0.492,0.336,0.522,0.521,151
+01.151.05.11,1.0,621,18,321,,2146,Tanger - Tétouan,Tétouan,Chefchaouen,,Fifi,0.561,0.532,0.445,0.278,0.349,0.522,0.505,151
+01.151.05.09,1.0,621,18,321,,2124,Tanger - Tétouan,Tétouan,Chefchaouen,,Derdara,0.55,0.645,0.409,0.336,0.285,0.519,0.507,151
+01.151.05.07,1.0,621,18,321,,2137,Tanger - Tétouan,Tétouan,Chefchaouen,,Bni Salah,0.536,0.636,0.441,0.465,0.246,0.528,0.467,151
+01.151.05.05,1.0,621,18,321,,2138,Tanger - Tétouan,Tétouan,Chefchaouen,,Bni Faghloum,0.537,0.585,0.388,0.486,0.284,0.557,0.481,151
+01.151.05.03,1.0,621,18,321,,2133,Tanger - Tétouan,Tétouan,Chefchaouen,,Bni Darkoul,0.548,0.661,0.378,0.479,0.228,0.5,0.465,151
+01.151.05.01,1.0,621,18,321,,2129,Tanger - Tétouan,Tétouan,Chefchaouen,,Bab Taza,0.587,0.577,0.35,0.49,0.222,0.383,0.457,151
+01.151.03.23,1.0,621,18,321,,2143,Tanger - Tétouan,Tétouan,Chefchaouen,,Tamorot,0.508,0.641,0.381,0.631,0.284,0.538,0.478,151
+01.151.03.13,1.0,621,18,321,,2127,Tanger - Tétouan,Tétouan,Chefchaouen,,Iounane,0.525,0.605,0.339,0.679,0.253,0.51,0.465,151
+01.151.03.03,1.0,621,18,321,,2128,Tanger - Tétouan,Tétouan,Chefchaouen,,Bab Berred,0.597,0.533,0.363,0.44,0.219,0.423,0.442,151
+01.151.01.01,0.88,621,18,321,,2145,Tanger - Tétouan,Tétouan,Chefchaouen,,Chefchaouen (Mun.),0.785,0.377,0.313,0.042,0.209,0.041,0.306,151
+01.227.05.09,1.0,621,17,318,,2081,Tanger - Tétouan,Tanger - Tétouan,Fahs - Anjra,,Malloussa,0.614,0.582,0.374,0.125,0.234,0.495,0.505,227
+01.227.05.05,1.0,621,17,318,,2077,Tanger - Tétouan,Tanger - Tétouan,Fahs - Anjra,,Ksar Sghir,0.641,0.563,0.383,0.076,0.201,0.478,0.451,227
+01.227.05.01,1.0,621,17,318,,2076,Tanger - Tétouan,Tanger - Tétouan,Fahs - Anjra,,Al Bahraoyine,0.651,0.575,0.425,0.01,0.182,0.436,0.468,227
+01.227.03.21,1.0,621,17,318,,2079,Tanger - Tétouan,Tanger - Tétouan,Fahs - Anjra,,Taghramt,0.606,0.653,0.432,0.056,0.211,0.494,0.519,227
+01.227.03.13,1.0,621,17,318,,2078,Tanger - Tétouan,Tanger - Tétouan,Fahs - Anjra,,Ksar El Majaz,0.634,0.6,0.389,0.066,0.177,0.487,0.476,227
+01.227.03.11,1.0,621,17,318,,2080,Tanger - Tétouan,Tanger - Tétouan,Fahs - Anjra,,Jouamaa,0.572,0.646,0.423,0.094,0.304,0.557,0.541,227
+01.227.03.05,1.0,621,17,318,,2075,Tanger - Tétouan,Tanger - Tétouan,Fahs - Anjra,,Anjra,0.577,0.679,0.428,0.151,0.24,0.506,0.534,227
+01.331.11.13,1.0,621,18,320,,2119,Tanger - Tétouan,Tétouan,Larache,,Souk Tolba,0.527,0.652,0.414,0.52,0.329,0.371,0.549,331
+01.331.11.12,1.0,621,18,320,,2106,Tanger - Tétouan,Tétouan,Larache,,Souaken,0.553,0.615,0.399,0.409,0.274,0.422,0.559,331
+01.331.11.11,1.0,621,18,320,,2105,Tanger - Tétouan,Tétouan,Larache,,Sahel,0.621,0.557,0.363,0.15,0.24,0.463,0.503,331
+01.331.11.09,1.0,621,18,320,,2115,Tanger - Tétouan,Tétouan,Larache,,Rissana Janoubia,0.539,0.715,0.408,0.255,0.319,0.524,0.544,331
+01.331.11.07,1.0,621,18,320,,2116,Tanger - Tétouan,Tétouan,Larache,,Rissana Chamalia,0.554,0.624,0.396,0.363,0.307,0.445,0.541,331
+01.331.11.03,1.0,621,18,320,,2104,Tanger - Tétouan,Tétouan,Larache,,Oulad Ouchih,0.569,0.689,0.444,0.207,0.28,0.415,0.551,331
+01.331.09.15,1.0,621,18,320,,2117,Tanger - Tétouan,Tétouan,Larache,,Zaaroura,0.532,0.659,0.398,0.35,0.32,0.519,0.559,331
+01.331.09.13,1.0,621,18,320,,2113,Tanger - Tétouan,Tétouan,Larache,,Tazroute,0.515,0.671,0.474,0.338,0.316,0.523,0.586,331
+01.331.09.05,1.0,621,18,320,,2111,Tanger - Tétouan,Tétouan,Larache,,Bni Garfett,0.55,0.635,0.399,0.285,0.312,0.503,0.568,331
+01.331.09.03,1.0,621,18,320,,2110,Tanger - Tétouan,Tétouan,Larache,,Bni Arouss,0.518,0.606,0.449,0.418,0.306,0.548,0.566,331
+01.331.09.01,1.0,621,18,320,,2121,Tanger - Tétouan,Tétouan,Larache,,Ayacha,0.504,0.635,0.44,0.492,0.299,0.536,0.576,331
+01.331.07.17,1.0,621,18,320,,2118,Tanger - Tétouan,Tétouan,Larache,,Zouada,0.592,0.61,0.42,0.236,0.23,0.455,0.498,331
+01.331.07.15,1.0,621,18,320,,2114,Tanger - Tétouan,Tétouan,Larache,,Tatoft,0.492,0.665,0.447,0.499,0.339,0.475,0.623,331
+01.331.07.11,1.0,621,18,320,,2120,Tanger - Tétouan,Tétouan,Larache,,Souk L'Qolla,0.507,0.666,0.429,0.493,0.32,0.506,0.546,331
+01.331.07.05,1.0,621,18,320,,2108,Tanger - Tétouan,Tétouan,Larache,,Laouamra,0.583,0.595,0.389,0.303,0.252,0.485,0.478,331
+01.331.07.03,1.0,621,18,320,,2122,Tanger - Tétouan,Tétouan,Larache,,Ksar Bjir,0.583,0.581,0.44,0.21,0.31,0.387,0.576,331
+01.331.07.01,1.0,621,18,320,,2112,Tanger - Tétouan,Tétouan,Larache,,Bou Jedyane,0.518,0.583,0.454,0.492,0.314,0.501,0.545,331
+01.331.01.01,0.88,621,18,320,,2109,Tanger - Tétouan,Tétouan,Larache,,Ksar El Kebir (Mun.),0.765,0.393,0.354,0.063,0.173,0.044,0.383,331
+01.331.01.03,0.82,621,18,320,,2107,Tanger - Tétouan,Tétouan,Larache,,Larache (Mun.),0.765,0.395,0.339,0.035,0.222,0.081,0.34,331
+01.405.13.19,1.0,621,18,323,,2157,Tanger - Tétouan,Tétouan,Ouezzane,,Zghira,0.562,0.587,0.477,0.154,0.318,0.521,0.57,405
+01.405.13.17,1.0,621,18,323,,2161,Tanger - Tétouan,Tétouan,Ouezzane,,Teroual,0.546,0.577,0.472,0.324,0.316,0.487,0.55,405
+01.405.13.13,1.0,621,18,323,,2164,Tanger - Tétouan,Tétouan,Ouezzane,,Sidi Bousber,0.556,0.523,0.444,0.333,0.305,0.515,0.544,405
+01.405.13.11,1.0,621,18,323,,2163,Tanger - Tétouan,Tétouan,Ouezzane,,Sidi Ahmed Cherif,0.571,0.541,0.483,0.182,0.306,0.518,0.543,405
+01.405.13.03,1.0,621,18,323,,2168,Tanger - Tétouan,Tétouan,Ouezzane,,Lamjaara,0.606,0.516,0.411,0.248,0.284,0.403,0.501,405
+01.405.11.11,1.0,621,18,323,,2162,Tanger - Tétouan,Tétouan,Ouezzane,,Zoumi,0.574,0.526,0.427,0.346,0.293,0.467,0.494,405
+01.405.11.07,1.0,621,18,323,,2167,Tanger - Tétouan,Tétouan,Ouezzane,,Kalaat Bouqorra,0.543,0.584,0.401,0.436,0.302,0.526,0.492,405
+01.405.09.05,1.0,621,18,323,,2156,Tanger - Tétouan,Tétouan,Ouezzane,,Brikcha,0.532,0.576,0.441,0.49,0.301,0.486,0.515,405
+01.405.09.03,1.0,621,18,323,,2158,Tanger - Tétouan,Tétouan,Ouezzane,,Asjen,0.553,0.549,0.45,0.414,0.298,0.437,0.534,405
+01.405.09.01,1.0,621,18,323,,2166,Tanger - Tétouan,Tétouan,Ouezzane,,Ain Beida,0.519,0.522,0.451,0.559,0.318,0.506,0.529,405
+01.405.07.15,1.0,621,18,323,,2165,Tanger - Tétouan,Tétouan,Ouezzane,,Sidi Redouane,0.581,0.485,0.458,0.251,0.297,0.492,0.533,405
+01.405.07.07,1.0,621,18,323,,2159,Tanger - Tétouan,Tétouan,Ouezzane,,Mzefroune,0.541,0.554,0.527,0.274,0.322,0.526,0.553,405
+01.405.07.05,1.0,621,18,323,,2169,Tanger - Tétouan,Tétouan,Ouezzane,,Masmouda,0.544,0.608,0.432,0.259,0.33,0.522,0.584,405
+01.405.07.01,1.0,621,18,323,,2160,Tanger - Tétouan,Tétouan,Ouezzane,,Bni Quolla,0.518,0.506,0.482,0.473,0.322,0.531,0.581,405
+01.405.13.09,0.93,621,18,323,,2172,Tanger - Tétouan,Tétouan,Ouezzane,,Ounnana,0.526,0.57,0.456,0.395,0.322,0.519,0.579,405
+01.405.09.09,0.89,621,18,323,,2170,Tanger - Tétouan,Tétouan,Ouezzane,,Moqrisset,0.574,0.471,0.453,0.374,0.307,0.469,0.482,405
+01.405.01.09,0.84,621,18,323,,2171,Tanger - Tétouan,Tétouan,Ouezzane,,Ouezzane (Mun.),0.782,0.36,0.344,0.043,0.186,0.021,0.352,405
+01.511.05.19,1.0,621,17,317,,2069,Tanger - Tétouan,Tanger - Tétouan,Tanger - Assilah,,HJAR ENNHAL,0.626,0.547,0.412,0.043,0.192,0.57,0.482,511
+01.511.05.17,1.0,621,17,317,,2065,Tanger - Tétouan,Tanger - Tétouan,Tanger - Assilah,,Laaouama,0.604,0.62,0.446,0.04,0.202,0.571,0.499,511
+01.511.05.07,1.0,621,17,317,,2071,Tanger - Tétouan,Tanger - Tétouan,Tanger - Assilah,,Dar Chaoui,0.579,0.684,0.395,0.122,0.303,0.444,0.575,511
+01.511.05.05,1.0,621,17,317,,2072,Tanger - Tétouan,Tanger - Tétouan,Tanger - Assilah,,Sebt Azzinate,0.544,0.716,0.416,0.198,0.26,0.54,0.606,511
+01.511.05.01,1.0,621,17,317,,2067,Tanger - Tétouan,Tanger - Tétouan,Tanger - Assilah,,Al Manzla,0.569,0.684,0.395,0.07,0.301,0.565,0.57,511
+01.511.03.15,1.0,621,17,317,,2070,Tanger - Tétouan,Tanger - Tétouan,Tanger - Assilah,,Had Al Gharbia,0.584,0.527,0.385,0.237,0.285,0.534,0.528,511
+01.511.03.13,1.0,621,17,317,,2073,Tanger - Tétouan,Tanger - Tétouan,Tanger - Assilah,,Sidi Lyamani,0.586,0.563,0.422,0.357,0.297,0.327,0.519,511
+01.511.03.11,1.0,621,17,317,,2063,Tanger - Tétouan,Tanger - Tétouan,Tanger - Assilah,,Sahel Chamali,0.554,0.626,0.399,0.294,0.31,0.499,0.545,511
+01.511.03.03,1.0,621,17,317,,2061,Tanger - Tétouan,Tanger - Tétouan,Tanger - Assilah,,Aquouass Briech,0.62,0.482,0.537,0.032,0.233,0.527,0.471,511
+01.511.01.09,0.84,621,17,317,,2062,Tanger - Tétouan,Tanger - Tétouan,Tanger - Assilah,,Gueznaia (Mun.),0.723,0.4,0.305,0.018,0.242,0.28,0.415,511
+01.511.01.01,0.82,621,17,317,,2060,Tanger - Tétouan,Tanger - Tétouan,Tanger - Assilah,,Assilah (Mun.),0.75,0.399,0.328,0.05,0.217,0.142,0.366,511
+01.571.05.27,1.0,621,18,319,,2087,Tanger - Tétouan,Tétouan,Tétouan,,Zinat,0.56,0.645,0.362,0.256,0.293,0.536,0.547,571
+01.571.05.25,1.0,621,18,319,,2099,Tanger - Tétouan,Tétouan,Tétouan,,Zaouiat Sidi Kacem,0.465,0.726,0.387,0.448,0.353,0.64,0.657,571
+01.571.05.23,1.0,621,18,319,,2086,Tanger - Tétouan,Tétouan,Tétouan,,Zaitoune,0.665,0.571,0.385,0.113,0.196,0.285,0.459,571
+01.571.05.19,1.0,621,18,319,,2083,Tanger - Tétouan,Tétouan,Tétouan,,Oulad Ali Mansour,0.335,0.834,0.383,0.987,0.401,0.633,0.753,571
+01.571.05.17,1.0,621,18,319,,2098,Tanger - Tétouan,Tétouan,Tétouan,,Dar Bni Karrich,0.687,0.476,0.356,0.043,0.199,0.357,0.445,571
+01.571.05.15,1.0,621,18,319,,2093,Tanger - Tétouan,Tétouan,Tétouan,,Bni Said,0.578,0.597,0.329,0.358,0.242,0.421,0.582,571
+01.571.05.13,1.0,621,18,319,,2094,Tanger - Tétouan,Tétouan,Tétouan,,Bni Leit,0.496,0.701,0.389,0.518,0.322,0.541,0.553,571
+01.571.05.07,1.0,621,18,319,,2082,Tanger - Tétouan,Tétouan,Tétouan,,Azla,0.637,0.602,0.414,0.096,0.183,0.406,0.477,571
+01.571.05.05,1.0,621,18,319,,2090,Tanger - Tétouan,Tétouan,Tétouan,,Al Oued,0.541,0.717,0.391,0.302,0.283,0.549,0.515,571
+01.571.05.01,1.0,621,18,319,,2084,Tanger - Tétouan,Tétouan,Tétouan,,Al Hamra,0.579,0.659,0.34,0.24,0.267,0.481,0.541,571
+01.571.03.21,1.0,621,18,319,,2088,Tanger - Tétouan,Tétouan,Tétouan,,Sahtryine,0.494,0.708,0.379,0.485,0.314,0.536,0.617,571
+01.571.03.19,1.0,621,18,319,,2100,Tanger - Tétouan,Tétouan,Tétouan,,Souk Kdim,0.514,0.656,0.559,0.242,0.316,0.543,0.604,571
+01.571.03.17,1.0,621,18,319,,2101,Tanger - Tétouan,Tétouan,Tétouan,,Saddina,0.564,0.643,0.43,0.185,0.238,0.526,0.593,571
+01.571.03.15,1.0,621,18,319,,2089,Tanger - Tétouan,Tétouan,Tétouan,,Mallalienne,0.621,0.608,0.397,0.107,0.216,0.443,0.502,571
+01.571.03.11,1.0,621,18,319,,2095,Tanger - Tétouan,Tétouan,Tétouan,,Bni Idder,0.42,0.741,0.421,0.721,0.348,0.645,0.605,571
+01.571.03.09,1.0,621,18,319,,2097,Tanger - Tétouan,Tétouan,Tétouan,,Jbel Lahbib,0.606,0.553,0.427,0.056,0.279,0.517,0.532,571
+01.571.03.07,1.0,621,18,319,,2092,Tanger - Tétouan,Tétouan,Tétouan,,Bni Harchen,0.499,0.733,0.407,0.332,0.335,0.574,0.625,571
+01.571.03.05,1.0,621,18,319,,2091,Tanger - Tétouan,Tétouan,Tétouan,,Bghaghza,0.446,0.708,0.473,0.619,0.391,0.547,0.588,571
+01.571.03.03,1.0,621,18,319,,2085,Tanger - Tétouan,Tétouan,Tétouan,,AL Kharroub,0.425,0.773,0.521,0.564,0.372,0.554,0.668,571
+01.571.03.01,1.0,621,18,319,,2102,Tanger - Tétouan,Tétouan,Tétouan,,Ain Lahsan,0.549,0.663,0.452,0.124,0.295,0.584,0.587,571
+01.571.01.07,0.84,621,18,319,,2103,Tanger - Tétouan,Tétouan,Tétouan,,Oued Laou (Mun.),0.729,0.474,0.271,0.025,0.203,0.209,0.442,571
+01.571.01.11,0.82,621,18,319,,2096,Tanger - Tétouan,Tétouan,Tétouan,,Tétouan (Mun.),0.784,0.391,0.335,0.032,0.193,0.028,0.317,571
+01.573.01.09,1.0,621,18,322,,2153,Tanger - Tétouan,Tétouan,M'Diq - Fnideq,,Belyounech,0.625,0.606,0.46,0.033,0.177,0.527,0.446,573
+01.573.01.07,1.0,621,18,322,,2154,Tanger - Tétouan,Tétouan,M'Diq - Fnideq,,Allyene,0.616,0.667,0.398,0.042,0.216,0.48,0.503,573
+01.573.01.03,0.8,621,18,322,,2155,Tanger - Tétouan,Tétouan,M'Diq - Fnideq,,Martil (Mun.),0.771,0.383,0.318,0.023,0.195,0.109,0.346,573
+01.573.01.01,0.8,621,18,322,,2151,Tanger - Tétouan,Tétouan,M'Diq - Fnideq,,Fnideq (Mun.),0.759,0.445,0.336,0.035,0.183,0.05,0.395,573
+01.573.01.05,0.73,621,18,322,,2152,Tanger - Tétouan,Tétouan,M'Diq - Fnideq,,M'Diq (Mun.),0.767,0.441,0.32,0.022,0.173,0.049,0.394,573
