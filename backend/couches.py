@@ -270,12 +270,39 @@ def distances(origines_id: int, cible: dict, filtre: tuple, reseau_id: int | Non
     return pd.Series((d_lieu + d_reseau[atteint][i]) / 1000, index=lieux.commune.values)
 
 
+
+
+
 def tableau(gdf: gpd.GeoDataFrame) -> list[tuple]:
     """Objets -> lignes (attributs JSON, géométrie WKB) pour la table `objet`."""
     cols = [c for c in gdf.columns if c != "geometry"][:20]
-    props = gdf[cols].astype(object).where(gdf[cols].notna(), None)
-    props = props.map(lambda x: x if isinstance(x, (str, int, float, bool, type(None))) else str(x))
-    return list(zip(props.to_dict("records"), shapely.to_wkb(gdf.geometry.values, hex=True)))
+
+    # Convertir directement les lignes en dictionnaires Python
+    enregistrements = gdf[cols].to_dict("records")
+
+    for ligne in enregistrements:
+        for cle, valeur in ligne.items():
+
+            # Remplacer les valeurs manquantes par None
+            manquant = pd.isna(valeur)
+            if isinstance(manquant, (bool, np.bool_)) and manquant:
+                ligne[cle] = None
+                continue
+
+            # Convertir les types NumPy en types Python standards
+            if isinstance(valeur, np.generic):
+                valeur = valeur.item()
+
+            # Garantir la compatibilité JSON
+            if not isinstance(valeur, (str, int, float, bool, type(None))):
+                valeur = str(valeur)
+
+            ligne[cle] = valeur
+
+    geometries = shapely.to_wkb(gdf.geometry.values, hex=True)
+
+    return list(zip(enregistrements, geometries))
+
 
 
 def famille(nom: str) -> str:
