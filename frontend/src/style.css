@@ -193,7 +193,6 @@ summary { cursor: pointer; color: var(--bleu); }
 .chaleur tbody tr { cursor: pointer; }
 .chaleur th { white-space: nowrap; }
 .page-resultats .tableau tbody tr { cursor: pointer; }
-.fond-gris { filter: grayscale(1) brightness(1.05) contrast(0.9); }
 .panneau-gauche .message { position: sticky; top: 0; z-index: 5; box-shadow: 0 2px 6px rgba(0,0,0,.08); }
 
 /* ---------------------------------------------------------------- mise en page simplifiée (30 nov.) */
@@ -277,3 +276,4 @@ button.danger:hover { background: #fdecea; }
 .barre-outils.axes select { flex: 1; min-width: 0; width: 100%; }
 .barre-outils.axes button { flex-shrink: 0; }
 .vue-graphique { gap: 8px; }
+

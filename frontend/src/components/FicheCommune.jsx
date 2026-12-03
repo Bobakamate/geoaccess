@@ -25,12 +25,20 @@ export default function FicheCommune({ scenarioId, code, criteres, medianes, onF
 
   return (
     <div className="fiche">
+      <div className="entete-rapport">
+        <b>GeoAccess</b> · Rapport de commune · {new Date().toLocaleDateString('fr-FR')}
+      </div>
       <div className="fiche-entete">
         <div>
           <h2>{fiche.nom_fr}</h2>
           <div className="discret">{fiche.nom_ar} · {fiche.province} · {nombre(fiche.population)} hab.</div>
         </div>
-        {onFermer && <button className="fermer" onClick={onFermer} aria-label="Fermer">×</button>}
+        <div className="actions-fiche">
+          {fiche.score != null && (
+            <button className="bouton petit-bouton" onClick={() => window.print()}>Rapport PDF</button>
+          )}
+          {onFermer && <button className="fermer" onClick={onFermer} aria-label="Fermer">×</button>}
+        </div>
       </div>
 
       {fiche.score == null ? (

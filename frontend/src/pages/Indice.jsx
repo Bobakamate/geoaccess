@@ -4,10 +4,8 @@ import EnTete, { Message } from '../components/EnTete.jsx'
 
 // Chaque choix de méthode avec une phrase qui dit ce qu'il change.
 const PONDERATIONS = {
-  egale: ['Poids égaux', 'Chaque critère compte autant.'],
-  critic: ['CRITIC', 'Les données décident : un critère qui varie beaucoup et ne répète pas les autres pèse plus.'],
-  entropie: ['Entropie', 'Un critère qui distingue bien les communes pèse plus.'],
-  manuelle: ['Poids manuels', 'Vous donnez un poids à chaque critère, dans le tableau ci-dessus.'],
+  critic: ['Automatique (CRITIC)', 'Les données décident : un critère qui varie beaucoup et ne répète pas les autres pèse plus.'],
+  manuelle: ['Réglage manuel', 'Vous réglez le poids de chaque critère avec les curseurs du tableau.'],
 }
 const AGREGATIONS = {
   arithmetique: ['Moyenne', 'Un bon critère peut compenser un mauvais.'],
@@ -26,7 +24,7 @@ export default function Indice({ jeux, jeuId, setJeuId, dimensions, onCalcule })
   const [erreur, setErreur] = useState(null)
   const [occupe, setOccupe] = useState(false)
 
-  useEffect(() => { api.methodeParDefaut().then(setMethode) }, [])
+  useEffect(() => { api.methodeParDefaut().then((m) => setMethode({ ...m, ponderation: 'critic' })) }, [])  
   useEffect(() => {
     if (!jeuId) return
     api.criteres(jeuId).then((liste) => setCriteres(liste.map((c) => ({
@@ -80,14 +78,17 @@ export default function Indice({ jeux, jeuId, setJeuId, dimensions, onCalcule })
         </td>
         <td className="num discret">{c.min} · {c.moyenne} · {c.max}</td>
       </>}
-      {manuel && <td><input type="number" min="0" step="0.5" value={c.poids} className="etroit"
-        onChange={(e) => modifier(c.code, 'poids', e.target.value)} /></td>}
+      {manuel && <td>
+        <input type="range" min="0" max="5" step="0.5" value={c.poids}
+          onChange={(e) => modifier(c.code, 'poids', e.target.value)} />
+        <span className="discret"> {c.poids}</span>
+      </td>}
     </tr>
   )
 
   return (
     <div className="page">
-      <EnTete titre="Indice" aide="Choisissez la matrice, les critères et la méthode, puis lancez le calcul. Le résultat s'ouvre dans l'onglet Résultats." />
+      <EnTete titre="Analyses" aide="Choisissez la matrice, les critères et la méthode, puis lancez le calcul. Le résultat s'ouvre dans l'onglet Résultats." />
       <Message message={erreur && { type: 'erreur', texte: erreur }} onFermer={() => setErreur(null)} />
       <div className="contenu">
         <div className="colonne-centree">
@@ -123,8 +124,11 @@ export default function Indice({ jeux, jeuId, setJeuId, dimensions, onCalcule })
             <h2>3. Méthode</h2>
             <Choix titre="Poids des critères" options={PONDERATIONS} valeur={methode.ponderation}
               onChange={(v) => setMethode({ ...methode, ponderation: v })} />
-            <Choix titre="Combinaison des critères" options={AGREGATIONS} valeur={methode.agregation}
-              onChange={(v) => setMethode({ ...methode, agregation: v })} />
+              {manuel && (
+                <button className="bouton petit-bouton" onClick={() => setMethode({ ...methode, ponderation: 'critic' })}>
+                  Revenir aux poids CRITIC
+                </button>
+              )}
             <details className="avance">
               <summary>Réglages avancés</summary>
               <div className="grille-reglages">

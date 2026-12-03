@@ -1,7 +1,8 @@
 // Couleurs partagées par les cartes et les graphiques.
 
 // Magnitude (indice, critère) : 5 classes de même effectif, du clair (faible) au foncé (fort).
-export const COULEURS = ['#fff3d6', '#fdcf8b', '#f59a4c', '#d4512a', '#8c1d10']
+// Magnitude : du vert (peu enclavé) au rouge (très enclavé), comme la maquette.
+export const COULEURS = ['#2E7D4F', '#A8C97F', '#F5C96B', '#E8893C', '#C8412B']
 export const SANS_DONNEE = '#d9d9d9'
 // Catégories (types de routes, de services…) : ordre fixe, jamais recyclé.
 export const CATEGORIES = ['#2a78d6', '#eb6834', '#1baf7a', '#eda100', '#e87ba4', '#008300', '#6250d6', '#e34948']
@@ -9,7 +10,8 @@ export const CATEGORIES = ['#2a78d6', '#eb6834', '#1baf7a', '#eda100', '#e87ba4'
 export const COULEUR_CLASSE = {
   'très faible': COULEURS[0], faible: COULEURS[1], moyen: COULEURS[2], fort: COULEURS[3], 'très fort': COULEURS[4],
 }
-
+// Noms affichés dans la légende, dans l'ordre des 5 classes.
+export const LIBELLES = ['Très faible', 'Faible', 'Modéré', 'Élevé', 'Très élevé']
 // Les 4 seuils qui coupent les valeurs en 5 groupes de même taille.
 export function calculerSeuils(valeurs) {
   const v = valeurs.filter((x) => x != null).sort((a, b) => a - b)
@@ -26,7 +28,7 @@ export function couleur(valeur, seuils) {
 const arrondi = (x) => (Math.abs(x) >= 10 ? Math.round(x) : Math.round(x * 10) / 10).toLocaleString('fr-FR')
 
 // Légende d'une carte en classes. min et max : bornes extrêmes (0 et 100 pour l'indice).
-export default function Legende({ seuils, titre, min = 0, max = 100, note, sansDonnee = 'non calculé' }) {
+export default function Legende({ seuils, titre, min = 0, max = 100, note, sansDonnee = 'non calculé', classes = false }) {
   if (seuils.length < 4) return null
   const bornes = [min, ...seuils, max]
   return (
@@ -35,7 +37,10 @@ export default function Legende({ seuils, titre, min = 0, max = 100, note, sansD
       {COULEURS.map((c, i) => (
         <div key={c} className="legende-ligne">
           <span className="pastille" style={{ background: c }} />
-          {arrondi(bornes[i])} – {arrondi(bornes[i + 1])}
+          {classes && <strong>{LIBELLES[i]}</strong>}{' '}
+          <span className={classes ? 'legende-bornes' : ''}>
+            {arrondi(bornes[i])} – {arrondi(bornes[i + 1])}
+          </span>
         </div>
       ))}
       <div className="legende-ligne"><span className="pastille" style={{ background: SANS_DONNEE }} />{sansDonnee}</div>

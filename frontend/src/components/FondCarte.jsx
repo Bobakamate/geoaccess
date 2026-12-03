@@ -15,8 +15,10 @@ function Cadrer({ geojson }) {
 export default function FondCarte({ cadrage, children }) {
   return (
     <MapContainer center={[35.2, -5.3]} zoom={8} preferCanvas style={{ height: '100%', width: '100%' }}>
-      <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" className="fond-gris"
-        attribution="© contributeurs OpenStreetMap" />
+      <TileLayer
+        url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}"
+        maxZoom={18}
+        attribution="Tiles © Esri — Esri, HERE, Garmin, OpenStreetMap contributors" />
       {children}
       <Cadrer geojson={cadrage} />
     </MapContainer>
