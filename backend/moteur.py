@@ -22,8 +22,8 @@ from scipy.stats import spearmanr
 
 METHODE_PAR_DEFAUT = {
     "normalisation": "minmax",      # minmax | zscore
-    "ponderation": "egale",         # egale | manuelle | entropie | critic
-    "agregation": "arithmetique",   # arithmetique | geometrique | topsis | vikor
+    "ponderation": "critic",        # egale | manuelle | entropie | critic
+    "agregation": "geometrique",    # arithmetique | geometrique | topsis | vikor
     "classification": "quantiles",  # quantiles | seuils
     "nb_classes": 5,
     "dimensions_egales": False,     # le calcul se fait critère par critère : les poids portent sur les critères
@@ -109,7 +109,7 @@ def poids_entropie(X: pd.DataFrame) -> pd.Series:
 def poids_critic(X: pd.DataFrame) -> pd.Series:
     """Pèse plus un critère qui varie beaucoup ET qui n'est pas redondant avec les autres."""
     N = minmax(X) / 100
-    information = N.std() * (1 - N.corr()).sum()
+    information = N.std() * (1 - N.corr().abs()).sum()
     return information / information.sum()
 
 
@@ -200,9 +200,8 @@ def calculer(matrice: pd.DataFrame, methode: dict) -> tuple[pd.DataFrame, dict, 
     score = agreger(N, M, S, poids, criteres, m["agregation"])
 
     critiques = S >= S.quantile(SEUIL_CRITIQUE)
-    score = score.round(1)  # deux communes au même score affiché ont le même rang
     res = pd.DataFrame({
-        "score": score,
+        "score": score.round(1),
         "rang": score.rank(ascending=False, method="min").astype(int),
         "classe": classer(score, m["classification"], m["nb_classes"]).astype(str),
         "nb_dimensions_critiques": critiques.sum(axis=1).astype(int),

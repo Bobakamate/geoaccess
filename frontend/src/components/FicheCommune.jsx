@@ -25,12 +25,20 @@ export default function FicheCommune({ scenarioId, code, criteres, medianes, onF
 
   return (
     <div className="fiche">
+      <div className="entete-rapport">
+        <b>GeoAccess</b> · Rapport de commune · {new Date().toLocaleDateString('fr-FR')}
+      </div>
       <div className="fiche-entete">
         <div>
           <h2>{fiche.nom_fr}</h2>
           <div className="discret">{fiche.nom_ar} · {fiche.province} · {nombre(fiche.population)} hab.</div>
         </div>
-        {onFermer && <button className="fermer" onClick={onFermer} aria-label="Fermer">×</button>}
+        <div className="actions-fiche">
+          {fiche.score != null && (
+            <button className="bouton petit-bouton" onClick={() => window.print()}>Rapport PDF</button>
+          )}
+          {onFermer && <button className="fermer" onClick={onFermer} aria-label="Fermer">×</button>}
+        </div>
       </div>
 
       {fiche.score == null ? (
@@ -44,30 +52,35 @@ export default function FicheCommune({ scenarioId, code, criteres, medianes, onF
               color: ['fort', 'très fort'].includes(fiche.classe) ? '#fff' : '#3b2a00' }}>{fiche.classe}</span></div>
           </div>
 
-          <h3>Note par critère</h3>
-          <p className="aide">0 = la commune la mieux placée, 100 = la plus mal placée. Le trait noir est la médiane des communes.
-            « critique » = parmi les 25 % les plus enclavées pour ce critère.</p>
-          {lignes.map((c) => {
-            const val = scores[c.code]
-            const med = medianes?.[c.code]
-            return (
-              <div key={c.code} className="barre-ligne critere">
-                <span>{c.libelle}{critiques.has(c.code) && <b className="critique"> critique</b>}</span>
-                <div className="barre repere">
-                  <div style={{ width: `${val}%` }} className={critiques.has(c.code) ? 'rouge' : ''} />
-                  {med != null && <i className="mediane" style={{ left: `${med}%` }} title={`médiane : ${nombre(med)}`} />}
+          <section className="bloc-carte bloc-criteres">
+            <h3>Note par critère</h3>
+            <p className="aide">
+              Plus le score est proche de 0, plus la situation de la commune est favorable. À l'inverse, un score proche de 100 indique une situation plus défavorable. Le trait noir représente la valeur médiane des communes. La mention “Critique” désigne les 25 % de communes les plus défavorisées pour ce critère.
+            </p>
+            {lignes.map((c) => {
+              const val = scores[c.code]
+              const med = medianes?.[c.code]
+              return (
+                <div key={c.code} className="barre-ligne critere">
+                  <span>{c.libelle}{critiques.has(c.code) && <b className="critique"> critique</b>}</span>
+                  <div className="barre repere">
+                    <div style={{ width: `${val}%` }} className={critiques.has(c.code) ? 'rouge' : ''} />
+                    {med != null && <i className="mediane" style={{ left: `${med}%` }} title={`médiane : ${nombre(med)}`} />}
+                  </div>
+                  <span className="valeur">{nombre(val)}</span>
                 </div>
-                <span className="valeur">{nombre(val)}</span>
-              </div>
-            )
-          })}
+              )
+            })}
+          </section>
 
-          <h3>Actions proposées</h3>
-          {fiche.propositions.length === 0
-            ? <p className="discret">Aucun critère critique : la commune n'est dans les 25 % les plus enclavées pour aucun critère.</p>
-            : <ol className="propositions">{fiche.propositions.map((p) => (
-                <li key={p.dimension}><b>{p.libelle}</b> : {p.action}
-                  <div className="discret petit-texte">parce que : {p.criteres.join(', ').toLowerCase()}</div></li>))}</ol>}
+          <section className="bloc-carte bloc-actions">
+            <h3>Actions proposées</h3>
+            {fiche.propositions.length === 0
+              ? <p className="discret">Aucun critère critique : la commune n'est dans les 25 % les plus enclavées pour aucun critère.</p>
+              : <ol className="propositions">{fiche.propositions.map((p) => (
+                  <li key={p.dimension}><b>{p.libelle}</b> : {p.action}
+                    <div className="discret petit-texte">parce que : {p.criteres.join(', ').toLowerCase()}</div></li>))}</ol>}
+          </section>
         </>
       )}
 

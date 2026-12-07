@@ -16,8 +16,10 @@ import couches
 import db
 import donnees
 import moteur
+import routes_analyse
 
 app = FastAPI(title="GeoAccess", description="Indice d'enclavement rural des communes (région TTA)")
+app.include_router(routes_analyse.router)
 
 
 def verifier_scenario(scenario_id: int) -> dict:

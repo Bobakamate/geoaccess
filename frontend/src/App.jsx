@@ -3,9 +3,16 @@ import { api } from './api.js'
 import Donnees from './pages/Donnees.jsx'
 import Indice from './pages/Indice.jsx'
 import Resultats from './pages/Resultats.jsx'
+import TableauDeBord from './pages/TableauDeBord.jsx'
+import Icone from './components/Icones.jsx'
 
-// Trois étapes : 1. charger les données et calculer les critères  2. calculer l'indice  3. lire les résultats.
-const PAGES = { donnees: '1. Données', indice: '2. Indice', resultats: '3. Résultats' }
+// Menu : tableau de bord (accueil), carte interactive, analyses (calcul de l'indice) et données.
+const PAGES = {
+  tableau: { nom: 'Tableau de bord', icone: 'accueil' },
+  resultats: { nom: 'Carte interactive', icone: 'carte' },
+  indice: { nom: 'Analyses', icone: 'analyses' },
+  donnees: { nom: 'Données', icone: 'donnees' },
+}
 
 export default function App() {
   const [page, setPage] = useState('resultats')
@@ -34,31 +41,45 @@ export default function App() {
       .catch((e) => setErreur(`Impossible de joindre le backend : ${e.message}`))
   }, [])
 
-  return (
+    return (
     <div className="app">
-      <header className="entete">
-        <div className="marque">GeoAccess <span>enclavement rural · région TTA</span></div>
-        <nav>
-          {Object.entries(PAGES).map(([cle, nom]) => (
-            <button key={cle} className={page === cle ? 'actif' : ''} onClick={() => setPage(cle)}>{nom}</button>
+      <aside className="barre-laterale">
+        <div className="logo-bloc">
+          <img src="/logo.svg" alt="" />
+          <div className="logo-nom">GeoAccess</div>
+        </div>
+        <nav className="menu">
+          {Object.entries(PAGES).map(([cle, { nom, icone }]) => (
+            <button key={cle} className={page === cle ? 'actif' : ''} onClick={() => setPage(cle)}>
+              <Icone nom={icone} />
+              {nom}
+            </button>
           ))}
         </nav>
-      </header>
+        <div className="pied-lateral">
+          <b>Tanger-Tétouan-Al Hoceïma</b>
+          <span>Mesurer l'enclavement pour mieux investir.</span>
+        </div>
+      </aside>
 
-      {erreur && <div className="message erreur">{erreur}</div>}
-
-      <main>
-        {page === 'donnees' && (
-          <Donnees jeux={jeux} jeuId={jeuId} setJeuId={setJeuId} chargerJeux={chargerJeux} dimensions={dimensions} />
-        )}
-        {page === 'indice' && (
-          <Indice jeux={jeux} jeuId={jeuId} setJeuId={setJeuId} dimensions={dimensions}
-            onCalcule={async (id) => { await chargerScenarios(id); setPage('resultats') }} />
-        )}
-        {page === 'resultats' && scenarioId && (
-          <Resultats scenarios={scenarios} scenarioId={scenarioId} setScenarioId={setScenarioId} dimensions={dimensions} />
-        )}
-      </main>
+      <div className="zone-principale">
+        {erreur && <div className="message erreur">{erreur}</div>}
+        <main>
+          {page === 'tableau' && scenarioId && (
+            <TableauDeBord scenarioId={scenarioId} onOuvrirCarte={() => setPage('resultats')} />
+          )}
+          {page === 'donnees' && (
+            <Donnees jeux={jeux} jeuId={jeuId} setJeuId={setJeuId} chargerJeux={chargerJeux} dimensions={dimensions} />
+          )}
+          {page === 'indice' && (
+            <Indice jeux={jeux} jeuId={jeuId} setJeuId={setJeuId} dimensions={dimensions} scenarios={scenarios}
+              onCalcule={async () => { await chargerScenarios() }} />
+          )}
+          {page === 'resultats' && scenarioId && (
+            <Resultats scenarios={scenarios} scenarioId={scenarioId} setScenarioId={setScenarioId} dimensions={dimensions} />
+          )}
+        </main>
+      </div>
     </div>
   )
 }

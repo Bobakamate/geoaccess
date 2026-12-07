@@ -1,0 +1,208 @@
+/* ===== Charte GeoAccess ===== */
+:root {
+  --ga-green-900: #244B3C;
+  --ga-green-600: #4F8270;
+  --ga-gold:      #D9A441;
+  --ga-terracotta:#C96B50;
+  --ga-sand:      #E9E5D9;
+  --ga-bg:        #F7F8F5;
+  --ga-ink:       #29343A;
+
+  --ga-class-1: #4F8270;
+  --ga-class-2: #A9B88A;
+  --ga-class-3: #D9A441;
+  --ga-class-4: #C96B50;
+  --ga-class-5: #8E3B2E;
+
+  --ga-font-title: 'Montserrat Variable', 'Montserrat', sans-serif;
+  --ga-font-text:  'Inter Variable', 'Inter', system-ui, sans-serif;
+
+  /* Redirection des anciennes variables vers la nouvelle palette */
+  --bleu:       #244B3C;
+  --bleu-clair: #E3EEE8;
+  --texte:      #29343A;
+  --discret:    #66757B;
+  --bord:       #E9E5D9;
+  --fond:       #F7F8F5;
+  --rouge:      #B5523A;
+
+  font-family: var(--ga-font-text);
+}
+
+body { background: var(--ga-bg); color: var(--ga-ink); font-family: var(--ga-font-text); }
+h1, h2, h3, .marque { font-family: var(--ga-font-title); }
+h1, h2 { color: var(--ga-green-900); }
+
+/* Boutons et sélections */
+button, .bouton, select, input[type=text], input[type=number] { border-color: #d6d2c4; }
+.bouton.principal:hover { background: var(--ga-green-600); }
+.choix:hover { border-color: var(--ga-green-600); }
+
+/* Barres de score (étaient orange) */
+.barre > div { background: var(--ga-gold); }
+.barre > div.rouge { background: var(--ga-terracotta); }
+
+/* Badges de classes : même rampe que la carte */
+.classe-très-faible { background: #DCE9E3; color: #244B3C; }
+.classe-faible      { background: #E8EBD6; color: #4A5A2A; }
+.classe-moyen       { background: #F6E7C3; color: #7A5A00; }
+.classe-fort        { background: #F1CFC3; color: #8A3A22; }
+.classe-très-fort   { background: #8E3B2E; color: #fff; }
+
+/* Onglets et segments */
+.segments, .onglets { background: var(--ga-sand); }
+
+/* ===== Barre latérale ===== */
+.app { flex-direction: row; }
+.zone-principale { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.zone-principale main { flex: 1; min-height: 0; }
+
+.barre-laterale {
+  width: 220px; flex-shrink: 0; display: flex; flex-direction: column;
+  padding: 22px 12px 16px; color: #fff;
+  background: linear-gradient(180deg, #1B3A2E 0%, #244B3C 55%, #2F5F4B 100%);
+  position: relative;
+  overflow: hidden;
+}
+.logo-bloc { text-align: center; margin-bottom: 28px; }
+.logo-bloc img { width: 96px; height: auto; }
+.logo-nom { font-family: var(--ga-font-title); font-size: 24px; font-weight: 600; margin-top: 4px; }
+
+.menu { display: flex; flex-direction: column; gap: 6px; }
+.menu button {
+  border: none; background: transparent; color: rgba(255,255,255,.85);
+  text-align: left; padding: 11px 14px; border-radius: 10px; font-weight: 500; font-size: 14px;
+}
+.menu button:hover { background: rgba(255,255,255,.1); }
+.menu button.actif { background: var(--ga-gold); color: #fff; font-weight: 600; }
+
+.pied-lateral { margin-top: auto; font-size: 12px; line-height: 1.5; color: rgba(255,255,255,.75); display: flex; flex-direction: column; gap: 4px; }
+.pied-lateral b { color: #fff; }
+
+.legende-bornes { color: #6b7280; font-size: 0.85em; }
+
+.menu-lien { display: flex; align-items: center; gap: 12px; }
+.menu button { display: flex; align-items: center; gap: 12px; text-align: left; }
+
+.tdb { padding: 8px 24px 32px; }
+.tdb-chiffres { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 16px 0; }
+.tdb-chiffre { background: #fff; border-radius: 12px; padding: 16px 20px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.tdb-chiffre b { display: block; font-size: 1.9rem; color: #14452f; }
+.tdb-chiffre span { color: #6b7280; font-size: .9rem; }
+.tdb-grille { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+.tdb-carte { background: #fff; border-radius: 12px; padding: 16px 20px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.tdb-carte h3 { margin: 0 0 12px; color: #14452f; }
+.tdb-large { grid-column: 1 / -1; }
+.tdb-anneau-bloc { display: flex; align-items: center; gap: 24px; }
+.tdb-legende { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.tdb-top { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.tdb-top li { display: grid; grid-template-columns: 1fr auto 48px; gap: 10px; align-items: center; }
+.tdb-ligne { display: grid; grid-template-columns: 140px 1fr 48px 170px; gap: 12px; align-items: center; margin: 8px 0; }
+.tdb-ligne .barre { height: 12px; background: #eee; border-radius: 6px; overflow: hidden; }
+.tdb-ligne .barre div { height: 100%; }
+
+.entete-rapport { display: none; }
+.actions-fiche { display: flex; align-items: center; gap: 8px; }
+
+@media print {
+  body * { visibility: hidden; }
+  .fiche, .fiche * { visibility: visible; }
+  .fiche { position: absolute; left: 0; top: 0; width: 100%; padding: 24px; }
+  .app, .zone-principale, main, .corps-resultats, .panneau { overflow: visible !important; height: auto !important; }
+  .entete-rapport { display: block; border-bottom: 3px solid #14452f; padding-bottom: 8px; margin-bottom: 16px; color: #14452f; }
+  .actions-fiche { display: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+@media print {
+  .corps-resultats {
+    display: block !important;
+  }
+  .corps-resultats .vue {
+    position: static !important;
+  }
+  .panneau-fiche {
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+  }
+}
+
+
+.fiche .bloc-score > div {
+  border-radius: 12px;
+  border: 1px solid #d5e2d9;
+  border-top: 4px solid #2d6a4f;
+  box-shadow: 0 1px 3px rgba(20, 69, 47, .08);
+}
+.fiche .bloc-score .grand { color: #14452f; }
+
+/* 1. Indice : bloc mis en avant */
+.fiche .bloc-score > div:nth-child(1) {
+  background: linear-gradient(135deg, #14452f, #2d6a4f);
+  border-color: #14452f;
+}
+.fiche .bloc-score > div:nth-child(1) .discret { color: #cfe3d6; }
+.fiche .bloc-score > div:nth-child(1) .grand { color: #fff; }
+
+/* 2. Rang : vert clair */
+.fiche .bloc-score > div:nth-child(2) {
+  background: #eaf1ec;
+  border-top-color: #2d6a4f;
+}
+
+/* 3. Classe : sable doux */
+.fiche .bloc-score > div:nth-child(3) {
+  background: #f6f1e4;
+  border-top-color: #c9a227;
+}
+
+/* Lueur derrière les montagnes */
+/* Lueur horizontale derrière les montagnes */
+.barre-laterale::before {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 70px;
+  height: 380px;
+  background:
+    linear-gradient(0deg,
+      transparent 0%,
+      transparent 22%,
+      rgba(226, 240, 196, .50) 36%,
+      rgba(200, 228, 180, .30) 52%,
+      rgba(176, 214, 170, .12) 70%,
+      transparent 90%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Illustration de montagnes en bas de la sidebar */
+.barre-laterale::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 70px;
+  height: 300px;
+  background: url('/montagnes.svg') no-repeat bottom center / 100% 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.barre-laterale > * { position: relative; z-index: 1; }
+
+/* Région TTA lisible devant le paysage */
+.pied-lateral {
+  margin: auto -12px -16px;      /* annule le padding de la sidebar : bord gauche, bord droit et bas */
+  padding: 14px 24px 18px;       /* 12px de padding sidebar + 12px d'espace intérieur */
+  border-radius: 0;
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, .14);
+  background: rgba(12, 34, 23, .72);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  color: rgba(255, 255, 255, .92);
+  box-shadow: none;
+}
