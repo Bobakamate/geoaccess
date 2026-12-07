@@ -16,14 +16,19 @@ Le backend doit tourner sur le port 8000 : en développement, Vite lui transmet 
 
 | Fichier | Rôle |
 |---|---|
-| `src/App.jsx` | Menu des 3 pages et données partagées entre elles (matrice et résultat choisis) |
-| `src/api.js` | Tous les appels au backend |
-| `src/pages/Donnees.jsx` | Page 1 : matrice des critères (import, réinitialisation, carte, tableau) et couches géographiques (affichage, import, calcul d'un nouveau critère) |
-| `src/pages/Indice.jsx` | Page 2 : choix des critères, de leur sens et de la méthode, puis calcul |
-| `src/pages/Resultats.jsx` | Page 3 : carte, classement, note par critère, corrélations, provinces, export |
+| `src/App.jsx` | Barre latérale et menu des 4 pages |
+| `src/api.js` | Appels au backend |
+| `src/pages/TableauDeBord.jsx` | Tableau de bord : chiffres clés, répartition, top 5, indice par province |
+| `src/pages/Resultats.jsx` | Carte interactive : carte de l'indice et des critères, fiche commune, exports (PNG, SVG, CSV, GeoJSON, Shapefile) |
+| `src/pages/Indice.jsx` | Analyses : analyse de référence et onglet « Autre région » (import d'une matrice, carte, exports) |
+| `src/pages/Donnees.jsx` | Données : couches géographiques, téléchargement des données par commune, colonnes calculées |
+| `src/analyseRegion.js` | Appels de l'onglet « Autre région » |
+| `src/exportCarte.js` | Mise en page de la carte exportée en PNG ou SVG |
+| `src/components/AnalyseIndice.jsx` | Statistiques descriptives, corrélations, lien de chaque critère avec l'indice |
+| `src/components/CarteRegion.jsx` | Carte de l'indice d'une autre région (communes non calculées en gris) et ses exports |
 | `src/components/FicheCommune.jsx` | Fiche d'une commune : indice, rang, note par critère, actions proposées |
 | `src/components/EnTete.jsx` | En-tête de page, bouton d'import, messages |
-| `src/components/FondCarte.jsx` | Fond de carte OpenStreetMap |
+| `src/components/FondCarte.jsx` | Fond de carte |
 | `src/components/Legende.jsx` | Couleurs et légende des cartes |
-| `src/components/Graphiques.jsx` | Nuage de points, graphique par province, corrélation |
-| `src/style.css` | Styles |
+| `src/components/Graphiques.jsx` | Nuage de points et graphiques |
+| `src/style.css`, `src/theme.css` | Styles |

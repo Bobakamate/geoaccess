@@ -8,7 +8,7 @@ partir des couches géographiques et calcule l'indice d'enclavement.
 ```bash
 pip install -r requirements.txt
 cp .env.example .env        # puis renseigner le mot de passe PostgreSQL
-python init_db.py           # une fois : tables + données de départ (dossier ../donnees)
+python init_db.py           # tables, données de départ (../donnees) et indice de référence
 uvicorn main:app --port 8000 --reload
 ```
 
@@ -19,16 +19,21 @@ Documentation interactive de l'API : http://localhost:8000/docs.
 | Fichier | Rôle |
 |---|---|
 | `main.py` | Les adresses de l'API, une fonction par adresse |
-| `moteur.py` | Calcul de l'indice : nettoyer, orienter, normaliser, pondérer, combiner, classer, comparer |
+| `moteur.py` | Calcul de l'indice enregistré dans la base (indice de référence) : nettoyer, orienter, normaliser, pondérer, combiner, classer |
+| `calcul_critic.py` | Le calcul de l'équipe (CRITIC + agrégation géométrique) sur les 7 critères, sans base de données : onglet Analyses (référence et autre région) ; calcule aussi l'exposition physique à partir des pluies et du terrain |
+| `routes_analyse.py` | Adresses de l'onglet Analyses : analyse de référence, fichier modèle, autre région (indice, carte, export Excel et Shapefile) |
+| `extraction.py` | Page Données : liste des colonnes disponibles, tableau par commune (Excel, CSV) et couches découpées sur une zone (GeoPackage, Shapefile, GeoJSON) |
 | `couches.py` | Couches géographiques : lecture des fichiers importés, aperçu du MNT, calcul d'un critère par commune |
 | `donnees.py` | Lecture des matrices importées, contrôle qualité, catalogue des critères connus et des actions |
 | `db.py` | Connexion à PostGIS et toutes les requêtes SQL |
-| `init_db.py` | Création des tables et chargement des données de départ |
+| `init_db.py` | Création des tables, chargement des données de départ et calcul de l'indice de référence (`donnees/matrice_reference.xlsx`) |
+| `preparer_communes_maroc.py` | Prépare `donnees/communes_maroc.gpkg` (limites de toutes les communes du Maroc) à partir de l'extrait OSM ; à lancer une seule fois |
 | `fichiers/` | Rasters importés, aperçus PNG et copie d'origine de chaque matrice (créé automatiquement, hors git) |
 
 ## Le calcul de l'indice (`moteur.py`)
 
-Le calcul se fait critère par critère :
+Méthode par défaut, celle de l'indice de référence : min-max, poids CRITIC, agrégation géométrique, 5 classes par
+quantiles. Le calcul se fait critère par critère :
 
 1. **Nettoyer** : écarter les communes à qui il manque une valeur (jamais remplacée par 0) et les critères constants ;
    appliquer le logarithme ou la winsorisation si demandé.
@@ -61,7 +66,7 @@ commune.
 |---|---|
 | Raster | GeoTIFF (.tif), une bande, n'importe quel système de coordonnées |
 | Points ou lignes | GeoPackage, GeoJSON ou Shapefile zippé (.shp + .shx + .dbf + .prj). Un polygone est remplacé par un point à l'intérieur |
-| Matrice | Excel ou CSV : une ligne par commune, une colonne `code_commune` (code HCP, par exemple 01.051.03.01), une colonne chiffrée par critère. Feuille facultative `criteres` (code, libelle, unite, dimension, sens) |
+| Matrice d'une autre région (Analyses → Autre région) | Excel ou CSV, au format du fichier modèle (`/api/analyse/modele`) : `nom_commune`, `province`, `code_commune` (facultatif), les 6 distances, `jours_fortes_pluies_an` et `pct_terrain_accidente` (ou directement `contrainte_physique_climatique`). Les communes sont placées sur la carte par leur code, sinon par leur nom (fautes de frappe corrigées automatiquement) |
 
 ## Ajouter ou changer quelque chose
 

@@ -7,7 +7,7 @@ Branchement dans main.py :
     import routes_analyse
     app.include_router(routes_analyse.router)
 
-La matrice de référence est lue dans donnees/matrice_reference.xlsx (voir preparer_matrice_reference.py).
+La matrice de référence est lue dans donnees/matrice_reference.xlsx (les 7 critères de l'équipe).
 """
 import difflib
 import io
@@ -44,7 +44,7 @@ def _charger_reference():
     try:
         return _reference()
     except FileNotFoundError:
-        raise HTTPException(404, f"Matrice de référence introuvable : lancez preparer_matrice_reference.py ({FICHIER_REFERENCE.name}).")
+        raise HTTPException(404, f"Matrice de référence introuvable : {FICHIER_REFERENCE} (dossier donnees du dépôt).")
     except ValueError as e:
         raise HTTPException(400, str(e))
 
