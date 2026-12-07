@@ -6,15 +6,17 @@ la lecture des matrices importées dans donnees.py, les couches brutes et le cal
 """
 from pathlib import Path
 import io
+import json
 
 import pandas as pd
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
-from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.responses import FileResponse, Response, StreamingResponse
 from pydantic import BaseModel
 
 import couches
 import db
 import donnees
+import extraction
 import moteur
 import routes_analyse
 
@@ -142,6 +144,41 @@ def matrice(jeu_id: int):
     """La matrice communes × critères, une ligne par commune (pour le tableau et les graphiques)."""
     verifier_jeu(jeu_id)
     return db.tableau_matrice(jeu_id)
+
+
+# ---------------------------------------------------------------- extraction des données
+def _liste(texte: str) -> list[str]:
+    return [x for x in texte.split(",") if x]
+
+
+@app.get("/api/donnees/catalogue")
+def catalogue_donnees():
+    """Colonnes par commune disponibles pour l'extraction, rangées par groupe."""
+    return extraction.catalogue()
+
+
+@app.get("/api/donnees/tableau")
+def tableau_donnees(colonnes: str = "", zone: str = "", code: str = "", format: str = "xlsx"):
+    """Une ligne par commune de la zone avec les colonnes choisies : json (aperçu), xlsx ou csv."""
+    try:
+        if format == "json":
+            _, codes, _ = extraction.zone(zone or None, code or None)
+            t, _ = extraction.tableau(codes, _liste(colonnes))
+            return json.loads(t.to_json(orient="records"))
+        contenu, nom, type_mime = extraction.fichier_tableau(zone or None, code or None, _liste(colonnes), format)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    return Response(contenu, media_type=type_mime, headers={"Content-Disposition": f"attachment; filename={nom}"})
+
+
+@app.get("/api/donnees/couches")
+def couches_donnees(elements: str, colonnes: str = "", zone: str = "", code: str = "", format: str = "gpkg"):
+    """Les couches choisies (communes, provinces, couche_<id>), découpées sur la zone, dans un .zip."""
+    try:
+        contenu, nom = extraction.fichier_couches(zone or None, code or None, _liste(elements), _liste(colonnes), format)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    return Response(contenu, media_type="application/zip", headers={"Content-Disposition": f"attachment; filename={nom}"})
 
 
 class DemandeCalcul(BaseModel):
@@ -353,11 +390,37 @@ def fiche(scenario_id: int, code: str):
     return f
 
 
+def exporter_shapefile(scenario_id: int) -> Response:
+    """Les communes avec leur indice, leur rang, leur classe et la note de chaque critère, en shapefile zippé."""
+    import tempfile, zipfile
+    from routes_analyse import CHAMPS_SHP
+    res = pd.DataFrame(db.classement(scenario_id)).set_index("code")
+    notes = pd.DataFrame(list(res.pop("scores_dimensions")), index=res.index).round(1)
+    notes = notes.rename(columns={c: CHAMPS_SHP.get(c, c)[:10] for c in notes.columns})
+    g = db.geometries_communes().join(res[["nom_fr", "province", "score", "rang", "classe"]], how="inner").join(notes)
+    g = g.reset_index().rename(columns={"code": "code", "nom_fr": "commune", "score": "indice"})
+    tampon = io.BytesIO()
+    with tempfile.TemporaryDirectory() as dossier:
+        g.to_file(Path(dossier) / "geoaccess_indice.shp", driver="ESRI Shapefile", encoding="utf-8")
+        with zipfile.ZipFile(tampon, "w", zipfile.ZIP_DEFLATED) as z:
+            for f in Path(dossier).iterdir():
+                z.write(f, f.name)
+            lignes = ["Indice d'enclavement GeoAccess (WGS 84, EPSG:4326).",
+                      "indice : 0 = accessible, 100 = très enclavé ; rang : 1 = commune la plus enclavée ; classe : 5 classes.",
+                      "Autres champs : note de chaque critère, de 0 (situation la plus favorable) à 100 (la plus défavorable) :",
+                      *[f"  {v} = {k}" for k, v in CHAMPS_SHP.items()]]
+            z.writestr("LISEZMOI.txt", "\n".join(lignes) + "\n")
+    return Response(tampon.getvalue(), media_type="application/zip",
+                    headers={"Content-Disposition": "attachment; filename=geoaccess_indice_shapefile.zip"})
+
+
 @app.get("/api/scenarios/{scenario_id}/export")
 def exporter(scenario_id: int, format: str = "csv"):
     s = verifier_scenario(scenario_id)
     if format == "geojson":
         return db.carte(scenario_id)
+    if format == "shp":
+        return exporter_shapefile(scenario_id)
     lignes = db.classement(scenario_id)
     df = pd.DataFrame(lignes)
     dims = pd.DataFrame(list(df.pop("scores_dimensions"))).add_prefix("score_")

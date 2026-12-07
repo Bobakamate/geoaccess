@@ -277,3 +277,16 @@ button.danger:hover { background: #fdecea; }
 .barre-outils.axes button { flex-shrink: 0; }
 .vue-graphique { gap: 8px; }
 
+
+/* Analyses > Autre région : formulaire et carte */
+.champs-region { display: grid; gap: 12px; margin: 6px 0 12px; }
+.champs-region label { display: grid; gap: 4px; }
+.champs-region input[type="text"] { max-width: 360px; }
+.carte-region { position: relative; height: 540px; border-radius: 8px; overflow: hidden; border: 1px solid var(--bord); }
+
+/* Données > Récupérer les données */
+.selection-donnees { display: flex; flex-direction: column; gap: 6px; padding: 10px; background: var(--fond); border-radius: 8px; }
+.groupe-colonnes { border-top: 1px solid var(--bord); padding: 5px 0; }
+.groupe-colonnes summary { cursor: pointer; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.groupe-colonnes summary .discret { margin-left: auto; font-weight: 400; }
+.colonne-choix { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; padding: 2px 0 2px 22px; cursor: pointer; }

@@ -44,7 +44,7 @@ export default function Legende({ seuils, titre, min = 0, max = 100, note, sansD
           </span>
         </div>
       ))}
-      <div className="legende-ligne"><span className="pastille" style={{ background: SANS_DONNEE }} />{sansDonnee}</div>
+      {sansDonnee && <div className="legende-ligne"><span className="pastille" style={{ background: SANS_DONNEE }} />{sansDonnee}</div>}
       {note && <div className="legende-note">{note}</div>}
     </div>
   )

@@ -5,10 +5,12 @@ ATTENTION : supprime et recrée le schéma `plateforme` (les autres schémas de 
 
 Données de départ, toutes dans le dossier ../donnees :
   - communes, provinces, région, routes, services, lieux habités : geoaccess_base.gpkg
-  - jeu « Matrice des critères » : matrice_communes_criteresFinal.xlsx (79 communes), chargé en premier
-  - jeu « Indicateurs HCP 2024 » : indice_enclavement.xlsx (129 communes rurales, 16 critères)
-  - scénarios              : un par jeu (min-max, poids égaux, moyenne arithmétique, 5 classes) ;
-                             celui des Indicateurs HCP 2024 est la référence
+  - jeu « Matrice de référence » : matrice_reference.xlsx (129 communes, les 7 critères de l'indice GeoAccess),
+                             chargé en premier ; c'est le seul résultat calculé (la référence) :
+                             min-max, poids CRITIC, moyenne géométrique, 5 classes
+  - jeu « Matrice des critères » : matrice_communes_criteresFinal.xlsx (79 communes)
+  - jeu « Indicateurs HCP 2024 » : indice_enclavement.xlsx (129 communes rurales)
+    (ces deux jeux servent aux données par commune : carte et export Excel de la page Données)
   - couches brutes         : MNT 30 m (mnt_tta.tif), routes, services et lieux habités OSM
 """
 from pathlib import Path
@@ -25,6 +27,7 @@ DONNEES = Path(__file__).resolve().parents[1] / "donnees"
 GPKG = DONNEES / "geoaccess_base.gpkg"
 INDICE_XLSX = DONNEES / "indice_enclavement.xlsx"
 MATRICE = DONNEES / "matrice_communes_criteresFinal.xlsx"
+REFERENCE = DONNEES / "matrice_reference.xlsx"
 MNT = DONNEES / "mnt_tta.tif"
 
 SCHEMA = """
@@ -95,6 +98,15 @@ def main():
             cur.execute("INSERT INTO critere (code, libelle, unite, dimension_code, sens, role) "
                         "VALUES (%(code)s, %(libelle)s, %(unite)s, %(dimension)s, %(sens)s, %(role)s)", d)
 
+    # 0. La matrice de référence (7 critères) et l'indice de référence, le seul résultat de la plateforme
+    ref, meta = donnees.lire_fichier(REFERENCE.name, REFERENCE.read_bytes())
+    ref = ref[ref.index.isin(db.codes_communes())]
+    crit_ref = [donnees.description(c, meta) for c in ref.columns]
+    jid = db.enregistrer_jeu("Matrice de référence", REFERENCE.name, ref, crit_ref, donnees.en_valeurs(ref))
+    donnees.sauver_origine(jid, ref)
+    print(f"Jeu {jid} : {len(ref)} communes, {ref.shape[1]} colonnes.")
+    db.definir_reference(calculer_scenario("Indice GeoAccess (référence)", jid, ref, crit_ref))
+
     # 1. La matrice des critères (79 communes), telle qu'envoyée
     if MATRICE.exists():
         m, meta = donnees.lire_fichier(MATRICE.name, MATRICE.read_bytes())
@@ -103,7 +115,6 @@ def main():
         jid = db.enregistrer_jeu("Matrice des critères", MATRICE.name, m, crit, donnees.en_valeurs(m))
         donnees.sauver_origine(jid, m)
         print(f"Jeu {jid} : {len(m)} communes, {m.shape[1]} colonnes.")
-        calculer_scenario("Matrice des critères · poids égaux", jid, m, crit)
 
     # 2. Les indicateurs HCP 2024 (129 communes) : 16 critères + l'IPM pour la validation
     brut = pd.read_excel(INDICE_XLSX, sheet_name="donnees", dtype={"code_commune": str})
@@ -114,7 +125,7 @@ def main():
                                 matrice, criteres, donnees.en_valeurs(matrice))
     donnees.sauver_origine(jeu_id, matrice)
     print(f"Jeu {jeu_id} : {len(matrice)} communes, {matrice.shape[1]} colonnes.")
-    db.definir_reference(calculer_scenario("Indicateurs HCP 2024 · poids égaux", jeu_id, matrice, criteres))
+
 
     charger_couches()
 

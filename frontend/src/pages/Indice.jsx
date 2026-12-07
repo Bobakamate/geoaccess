@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import { api } from '../api.js'
 import EnTete, { Message } from '../components/EnTete.jsx'
 import AnalyseIndice from '../components/AnalyseIndice.jsx'
-import { calculerRegion, exporterRegion, poidsReference, versDonnees, pct } from '../analyseRegion.js'
+import CarteRegion from '../components/CarteRegion.jsx'
+import { calculerRegion, exporterRegion, exporterShapefile, poidsReference, versDonnees, pct } from '../analyseRegion.js'
 
 // Chaque choix de méthode avec une phrase qui dit ce qu'il change.
 const PONDERATIONS = {
@@ -46,11 +47,11 @@ export default function Indice({ jeux, jeuId, setJeuId, dimensions, onCalcule, s
   const modifier = (code, champ, valeur) =>
     setCriteres((liste) => liste.map((c) => (c.code === code ? { ...c, [champ]: valeur } : c)))
 
-    async function lancerRegion() {
+  async function lancerRegion() {
     setErreur(null); setCalculRegion(true)
     try {
       const rep = await calculerRegion(fichier, nomRegion)
-      setRegion({ rep, donnees: versDonnees(rep), fichier })
+      setRegion({ rep, donnees: versDonnees(rep), fichier, nom: nomRegion.trim() })
       if (!refPoids) setRefPoids(await poidsReference())
     } catch (err) { setErreur(err.message) } finally { setCalculRegion(false) }
   }
@@ -136,11 +137,20 @@ export default function Indice({ jeux, jeuId, setJeuId, dimensions, onCalcule, s
               <section className="carte-section">
                 <h2>Appliquer la même méthode à une autre région</h2>
                 <p className="aide">Chargez la matrice d'une autre région avec les mêmes 7 critères (tous positifs : une valeur élevée augmente l'enclavement). La plateforme recalcule la normalisation, les poids CRITIC et l'indice avec exactement la méthode de la référence.</p>
+                <p className="aide">Exposition physique : donnez les <b>jours de fortes pluies par an</b> et la <b>part du terrain accidenté</b>, la plateforme calcule l'indice composite (chacun ramené entre 0 et 1, puis moyenne). Si vous l'avez déjà calculé, ajoutez plutôt la colonne <code>contrainte_physique_climatique</code>.</p>
                 <p><a href="/api/analyse/modele">Télécharger le fichier modèle (.xlsx)</a></p>
-                <div className="pied-calcul">
-                  <input type="file" accept=".xlsx,.xls,.csv" onChange={(e) => setFichier(e.target.files[0] ?? null)} />
-                  <input type="text" value={nomRegion} onChange={(e) => setNomRegion(e.target.value)} placeholder="Nom de la région (facultatif)" />
-                  <button className="principal" onClick={lancerRegion} disabled={!fichier || calculRegion}>
+                <div className="champs-region">
+                  <label>
+                    <span><b>Matrice des communes</b> <span className="discret">.xlsx ou .csv · le nom de chaque commune sert à la placer sur la carte du Maroc</span></span>
+                    <input type="file" accept=".xlsx,.xls,.csv" onChange={(e) => setFichier(e.target.files[0] ?? null)} />
+                  </label>
+                  <label>
+                    <span><b>Nom de l'analyse</b> <span className="discret">facultatif · affiché sur les résultats et sur la carte exportée</span></span>
+                    <input type="text" value={nomRegion} onChange={(e) => setNomRegion(e.target.value)} placeholder="ex. Région de l'Oriental" />
+                  </label>
+                </div>
+                <div className="ligne-boutons">
+                  <button className="principal" onClick={() => lancerRegion()} disabled={!fichier || calculRegion}>
                     {calculRegion ? 'Calcul…' : "Calculer l'indice"}
                   </button>
                 </div>
@@ -150,12 +160,16 @@ export default function Indice({ jeux, jeuId, setJeuId, dimensions, onCalcule, s
                 <>
                   <section className="carte-section">
                     <h2>{region.rep.nom} <span className="compte">{region.rep.n_communes} communes</span></h2>
+                    {region.rep.notes?.map((a) => <p className="aide" key={a}>ℹ {a}</p>)}
                     {region.rep.avertissements.map((a) => <p className="aide" key={a}>⚠ {a}</p>)}
                     <p className="aide">Les poids et la normalisation sont recalculés sur les données de cette région : son indice est relatif à elle-même et n'est pas comparable à celui de la référence.</p>
                     <button className="bouton" onClick={() => exporterRegion(region.fichier).catch((e) => setErreur(e.message))}>
                       Exporter en Excel
                     </button>
                   </section>
+
+                  <CarteRegion carte={region.rep.carte} nomRegion={region.nom}
+                    onShapefile={() => exporterShapefile(region.fichier, region.nom)} />
 
                   <section className="carte-section">
                     <h2>Poids CRITIC : référence et cette région</h2>

@@ -56,6 +56,7 @@ export default function Resultats({ scenarios, scenarioId, setScenarioId }) {
         <span className="discret">Télécharger :</span>
         <a className="bouton petit-bouton" href={api.lienExport(scenarioId, 'csv')}>CSV</a>
         <a className="bouton petit-bouton" href={api.lienExport(scenarioId, 'geojson')} download={`geoaccess_${scenarioId}.geojson`}>GeoJSON</a>
+        <a className="bouton petit-bouton" href={api.lienExport(scenarioId, 'shp')}>Shapefile</a>
       </div>
 
       <div className="corps-resultats" style={{ display: 'flex' }}>

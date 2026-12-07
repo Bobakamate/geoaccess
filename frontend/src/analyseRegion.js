@@ -18,6 +18,20 @@ export async function calculerRegion(fichier, nom) {
   return (await envoyer('/api/analyse/region', fichier, nom)).json()
 }
 
+function telecharger(blob, nom) {
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(blob)
+  a.download = nom
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000)
+}
+
+export async function exporterShapefile(fichier, nom) {
+  const r = await envoyer('/api/analyse/region/shapefile', fichier, nom)
+  const nomZip = /filename=([^;]+)/.exec(r.headers.get('Content-Disposition') ?? '')?.[1] ?? 'indice_region.zip'
+  telecharger(await r.blob(), nomZip)
+}
+
 export async function poidsReference() {
   const r = await fetch('/api/analyse/reference')
   return r.ok ? (await r.json()).poids : null

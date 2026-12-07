@@ -34,6 +34,14 @@ CRITERES = {
     "dist_route_carrossable_km": ("Distance à la route carrossable", "km"),
 }
 SENS = {c: "P" for c in CRITERES}
+
+# Le critère composite « exposition physique » peut être fourni tel quel, ou calculé à partir de ses deux
+# composantes : chacune est normalisée min-max sur les communes du fichier, puis on fait la moyenne des deux.
+COMPOSITE = "contrainte_physique_climatique"
+COMPOSANTES = {
+    "jours_fortes_pluies_an": ("Jours de fortes pluies par an", "jours/an"),
+    "pct_terrain_accidente": ("Part du terrain accidenté (pente forte)", "%"),
+}
 LABELS = [f"Q{i}" for i in range(1, N_CLASSES + 1)]
 
 
@@ -55,13 +63,32 @@ def lire_fichier(nom: str, contenu: bytes) -> pd.DataFrame:
     return df
 
 
+def completer_composite(df: pd.DataFrame) -> tuple[pd.DataFrame, list[str]]:
+    """Calcule le critère composite s'il manque et que ses deux composantes sont dans le fichier."""
+    if COMPOSITE in df.columns or not all(c in df.columns for c in COMPOSANTES):
+        return df, []
+    df = df.copy()
+    normalisees = []
+    for c in COMPOSANTES:
+        x = pd.to_numeric(df[c], errors="coerce")
+        etendue = x.max() - x.min()
+        normalisees.append((x - x.min()) / etendue if etendue else x * 0.0)
+    df[COMPOSITE] = (normalisees[0] + normalisees[1]) / 2
+    return df, ["Exposition physique calculée par la plateforme : jours de fortes pluies et terrain accidenté, "
+                "chacun ramené entre 0 et 1 (min-max sur les communes du fichier), puis moyenne des deux."]
+
+
 def valider(df: pd.DataFrame):
     """Contrôles du script + vérification des 7 critères. Renvoie (identification, X, avertissements)."""
     avertissements = []
     manquantes = [c for c in CRITERES if c not in df.columns]
     if manquantes:
-        raise ValueError("Colonnes de critères manquantes : " + ", ".join(manquantes)
-                         + ". Colonnes attendues : " + ", ".join(CRITERES) + ".")
+        texte = ", ".join(manquantes)
+        if COMPOSITE in manquantes:
+            absentes = [c for c in COMPOSANTES if c not in df.columns]
+            texte += (f" (pour {COMPOSITE}, vous pouvez aussi donner ses deux composantes : "
+                      + " et ".join(COMPOSANTES) + " ; il manque " + ", ".join(absentes) + ")")
+        raise ValueError("Colonnes de critères manquantes : " + texte + ". Téléchargez le fichier modèle.")
     X = df[list(CRITERES)].apply(pd.to_numeric, errors="coerce")
     mauvais = X.columns[X.isna().any()].tolist()
     if mauvais:
@@ -75,10 +102,11 @@ def valider(df: pd.DataFrame):
         avertissements.append(f"Seulement {len(X)} communes : les poids CRITIC (corrélations) sont peu fiables.")
 
     ident = [c for c in df.columns if c not in CRITERES and not pd.api.types.is_numeric_dtype(df[c])]
-    ignorees = [c for c in df.columns if c not in CRITERES and c not in ident]
+    ignorees = [c for c in df.columns if c not in CRITERES and c not in ident and c not in COMPOSANTES]
     if ignorees:
         avertissements.append("Colonnes numériques ignorées (hors des 7 critères) : " + ", ".join(ignorees) + ".")
-    if "code_commune" in df.columns and df["code_commune"].duplicated().any():
+    codes = df["code_commune"].dropna().astype(str).str.strip() if "code_commune" in df.columns else pd.Series(dtype=str)
+    if codes[codes != ""].duplicated().any():
         avertissements.append("Codes commune en double : vérifiez le fichier.")
     return ident, X.astype(float), avertissements
 
@@ -127,6 +155,7 @@ def _classes(indice: pd.Series) -> pd.Series:
 
 def calculer_tables(df: pd.DataFrame) -> dict:
     """Tout le calcul, sous forme de tableaux (utilisés par le JSON et par l'export Excel)."""
+    df, notes = completer_composite(df)
     ident, X, avertissements = valider(df)
     with warnings.catch_warnings(record=True) as captures:
         warnings.simplefilter("always")
@@ -150,8 +179,8 @@ def calculer_tables(df: pd.DataFrame) -> dict:
     res["classe_poids_egaux"] = _classes(res["indice_poids_egaux"])
     res = res.sort_values("rang")
 
-    return {"ident": ident, "X": X, "R": R, "table": table, "corr": corr, "res": res,
-            "constants": constants, "avertissements": avertissements}
+    return {"ident": ident, "X": X, "R": R, "table": table, "corr": corr, "res": res, "df": df,
+            "constants": constants, "avertissements": avertissements, "notes": notes}
 
 
 # ------------------------------------------------------------------ sorties
@@ -159,7 +188,7 @@ def _py(x):
     """numpy -> types Python (JSON)."""
     if isinstance(x, (np.integer,)):
         return int(x)
-    if isinstance(x, (np.floating,)):
+    if isinstance(x, (np.floating, float)):
         return None if np.isnan(x) else float(x)
     return x
 
@@ -204,6 +233,7 @@ def calculer(df: pd.DataFrame) -> dict:
         "comparaison_poids_egaux": comparaison,
         "statistiques": stats,
         "avertissements": t["avertissements"],
+        "notes": t["notes"],
     }
 
 
@@ -214,16 +244,21 @@ def vers_excel(df: pd.DataFrame) -> bytes:
     with pd.ExcelWriter(tampon, engine="openpyxl") as xw:
         t["table"].to_excel(xw, sheet_name="poids")
         t["res"].to_excel(xw, sheet_name="indice_classement", index=False)
-        pd.concat([df[t["ident"]], t["R"]], axis=1).to_excel(xw, sheet_name="matrice_normalisee", index=False)
+        pd.concat([t["df"][t["ident"]], t["R"]], axis=1).to_excel(xw, sheet_name="matrice_normalisee", index=False)
         t["corr"].to_excel(xw, sheet_name="correlation")
     return tampon.getvalue()
 
 
 def modele_excel() -> bytes:
     """Fichier modèle à remplir pour une autre région : en-têtes attendus et description des critères."""
-    donnees = pd.DataFrame(columns=["nom_commune", "province", "code_commune", *CRITERES])
-    criteres = pd.DataFrame([{"code": c, "libelle": v[0], "unite": v[1], "sens": "P (valeur élevée = plus enclavé)"}
-                             for c, v in CRITERES.items()])
+    colonnes = [c for c in CRITERES if c != COMPOSITE]
+    donnees = pd.DataFrame(columns=["nom_commune", "province", "code_commune", *colonnes, *COMPOSANTES])
+    lignes = [{"code": c, "libelle": v[0], "unite": v[1], "sens": "P (valeur élevée = plus enclavé)", "remarque": ""}
+              for c, v in CRITERES.items() if c != COMPOSITE]
+    lignes += [{"code": c, "libelle": v[0], "unite": v[1], "sens": "P (valeur élevée = plus enclavé)",
+                "remarque": "composante de l'exposition physique, calculée par la plateforme"}
+               for c, v in COMPOSANTES.items()]
+    criteres = pd.DataFrame(lignes)
     tampon = io.BytesIO()
     with pd.ExcelWriter(tampon, engine="openpyxl") as xw:
         donnees.to_excel(xw, sheet_name="donnees", index=False)

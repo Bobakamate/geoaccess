@@ -69,7 +69,7 @@ export default function App() {
             <TableauDeBord scenarioId={scenarioId} onOuvrirCarte={() => setPage('resultats')} />
           )}
           {page === 'donnees' && (
-            <Donnees jeux={jeux} jeuId={jeuId} setJeuId={setJeuId} chargerJeux={chargerJeux} dimensions={dimensions} />
+            <Donnees jeux={jeux} jeuId={jeuId} chargerJeux={chargerJeux} dimensions={dimensions} />
           )}
           {page === 'indice' && (
             <Indice jeux={jeux} jeuId={jeuId} setJeuId={setJeuId} dimensions={dimensions} scenarios={scenarios}

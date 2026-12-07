@@ -46,3 +46,25 @@ seulement à la lecture.
 - OpenStreetMap : © contributeurs OpenStreetMap, licence ODbL. Toute réutilisation doit citer cette source.
 - SRTM : données publiques (NASA, USGS).
 - HCP et ONDH : données publiques des organismes cités.
+
+## communes_maroc.gpkg
+
+Limites de toutes les communes du Maroc (1 504), avec leur nom en lettres latines, leur province et leur région.
+Elles servent à placer sur la carte les communes d'une matrice importée dans **Analyses → Autre région**, d'après leur nom.
+
+- Région Tanger-Tétouan-Al Hoceïma : communes de l'équipe (`geoaccess_base.gpkg`).
+- Reste du Maroc : OpenStreetMap (extrait Geofabrik du Maroc, communes = admin_level 8), licence ODbL.
+
+Le fichier est produit par `backend/preparer_communes_maroc.py`.
+
+## matrice_reference.xlsx
+
+La matrice de l'indice GeoAccess de référence : 129 communes, les 7 critères de la méthode (mêmes colonnes que le
+fichier modèle de l'onglet Analyses → Autre région). C'est la seule matrice dont la plateforme calcule l'indice
+au démarrage (CRITIC + moyenne géométrique).
+
+- Les 6 distances et la part de terrain accidenté viennent de `indice_enclavement.xlsx`.
+- Les jours de fortes pluies viennent de `matrice_communes_criteresFinal.xlsx` (79 communes). Pour les 50 autres,
+  ils sont estimés à partir des communes voisines (feuille `composantes`, colonne `pluie_estimee`).
+
+Le fichier est produit par `backend/preparer_matrice_reference.py`.
