@@ -45,6 +45,7 @@ CATALOGUE = {
     # Matrice des critères (fiche de critères marocaines)
     "taux_accessibilite_route_goudronnee_pct": ("Taux d'accessibilité à la route goudronnée", "%", "routes", -1, "critere"),
     "dist_moy_ecole_primaire_km": ("Distance par la route à l'école primaire", "km", "education", 1, "critere"),
+    "dist_moy_primaire_km": ("Distance par la route à l'école primaire", "km", "education", 1, "critere"),
     "dist_moy_college_km": ("Distance par la route au collège", "km", "education", 1, "critere"),
     "dist_moy_lycee_km": ("Distance par la route au lycée", "km", "lycee", 1, "critere"),
     "dist_moy_sante_km": ("Distance par la route au centre de santé", "km", "sante", 1, "critere"),
@@ -57,6 +58,7 @@ CATALOGUE = {
     "icdl_ondh_2014": ("Indice de développement local (ONDH 2014)", "0-1", None, -1, "validation"),
     "taux_pauvrete_multidimensionnelle_pct": ("Taux de pauvreté multidimensionnelle", "%", None, 1, "validation"),
     "jours_fortes_pluies_an": ("Jours de fortes pluies (≥ 20 mm) par an", "j/an", "climat", 1, "critere"),
+    "contrainte_physique_climatique": ("Exposition physique (relief et pluies)", "indice 0-1", "relief", 1, "critere"),
     # Comptages bruts : ils dépendent de la taille de la commune, à rapporter à la population avant l'indice
     "population_desservie_route_goudronnee": ("Population desservie par une route goudronnée", "hab.", None, -1, "info"),
     "population_communes": ("Population des douars", "hab.", None, 1, "info"),

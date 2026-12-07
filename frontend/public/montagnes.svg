@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 300" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="fondu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0.45" stop-color="#fff" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="m"><rect width="280" height="300" fill="url(#fondu)"/></mask>
+    <path id="pin" d="M0 -22 L5 -12 L2.5 -12 L7 -3 L3 -3 L8 6 L-8 6 L-3 -3 L-7 -3 L-2.5 -12 L-5 -12Z"/>
+  </defs>
+  <g mask="url(#m)">
+    <path d="M0 150 L40 120 L80 140 L130 95 L180 135 L230 110 L280 140 V300 H0Z" fill="#4d8a63" opacity=".35"/>
+    <path d="M0 185 L50 150 L100 175 L150 135 L205 170 L250 150 L280 165 V300 H0Z" fill="#3a7552" opacity=".5"/>
+    <path d="M0 215 L60 180 L120 210 L170 175 L230 205 L280 190 V300 H0Z" fill="#2b5f41" opacity=".7"/>
+    <path d="M0 250 L70 225 L140 248 L210 222 L280 240 V300 H0Z" fill="#1a3e2b"/>
+    <g fill="#12301f">
+      <use href="#pin" x="14" y="268"/><use href="#pin" x="38" y="276" transform="translate(0,-4)"/>
+      <use href="#pin" x="62" y="270"/><use href="#pin" x="90" y="280"/>
+      <use href="#pin" x="118" y="272"/><use href="#pin" x="146" y="282"/>
+      <use href="#pin" x="172" y="270"/><use href="#pin" x="200" y="278"/>
+      <use href="#pin" x="226" y="268"/><use href="#pin" x="254" y="276"/>
+      <rect y="284" width="280" height="16" fill="#0f2a1c"/>
+    </g>
+  </g>
+</svg>

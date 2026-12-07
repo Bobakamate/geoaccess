@@ -65,17 +65,15 @@ export default function App() {
       <div className="zone-principale">
         {erreur && <div className="message erreur">{erreur}</div>}
         <main>
-          {page === 'tableau' && (
-            <div className="message">{page === 'tableau' && scenarioId && (
+          {page === 'tableau' && scenarioId && (
             <TableauDeBord scenarioId={scenarioId} onOuvrirCarte={() => setPage('resultats')} />
-          )}</div>
           )}
           {page === 'donnees' && (
             <Donnees jeux={jeux} jeuId={jeuId} setJeuId={setJeuId} chargerJeux={chargerJeux} dimensions={dimensions} />
           )}
           {page === 'indice' && (
-            <Indice jeux={jeux} jeuId={jeuId} setJeuId={setJeuId} dimensions={dimensions}
-              onCalcule={async (id) => { await chargerScenarios(id); setPage('resultats') }} />
+            <Indice jeux={jeux} jeuId={jeuId} setJeuId={setJeuId} dimensions={dimensions} scenarios={scenarios}
+              onCalcule={async () => { await chargerScenarios() }} />
           )}
           {page === 'resultats' && scenarioId && (
             <Resultats scenarios={scenarios} scenarioId={scenarioId} setScenarioId={setScenarioId} dimensions={dimensions} />

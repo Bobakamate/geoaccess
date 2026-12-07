@@ -5,6 +5,7 @@ import FondCarte from '../components/FondCarte.jsx'
 import FicheCommune from '../components/FicheCommune.jsx'
 import EnTete from '../components/EnTete.jsx'
 import Legende, { calculerSeuils, couleur } from '../components/Legende.jsx'
+import { exporterCarte } from '../exportCarte.js'
 // Plusieurs façons de lire le même résultat ; chacune répond à une question.
 const AIDE = 'Plus la commune est foncée, plus elle est enclavée. Cliquez sur une commune pour voir sa fiche.'
 
@@ -16,6 +17,7 @@ export default function Resultats({ scenarios, scenarioId, setScenarioId }) {
   const [lignes, setLignes] = useState([])        // classement : une ligne par commune calculée
   const [criteres, setCriteres] = useState([])
   const [choisi, setChoisi] = useState(null)
+  
 
   const scenario = scenarios.find((s) => s.id === scenarioId)
   useEffect(() => {
@@ -39,11 +41,13 @@ export default function Resultats({ scenarios, scenarioId, setScenarioId }) {
   return (
     <div className="page-resultats">
       <EnTete titre="Carte interactive" aide={AIDE}>
-        <label className="discret">Résultat
-          <select value={scenarioId} onChange={(e) => { setScenarioId(Number(e.target.value)); setChoisi(null) }} className="choix-scenario">
-            {scenarios.map((s) => <option key={s.id} value={s.id}>{s.reference ? '★ ' : ''}{s.nom} ({s.nb_communes} communes)</option>)}
-          </select>
-        </label>
+        {scenarios.length > 1 && (
+          <label className="discret">Résultat
+            <select value={scenarioId} onChange={(e) => { setScenarioId(Number(e.target.value)); setChoisi(null) }} className="choix-scenario">
+              {scenarios.map((s) => <option key={s.id} value={s.id}>{s.reference ? '★ ' : ''}{s.nom} ({s.nb_communes} communes)</option>)}
+            </select>
+          </label>
+        )}
       </EnTete>
       <div className="barre-resultats">
         
@@ -54,15 +58,16 @@ export default function Resultats({ scenarios, scenarioId, setScenarioId }) {
         <a className="bouton petit-bouton" href={api.lienExport(scenarioId, 'geojson')} download={`geoaccess_${scenarioId}.geojson`}>GeoJSON</a>
       </div>
 
-      <div className="corps-resultats">
-        <section className="vue">
+      <div className="corps-resultats" style={{ display: 'flex' }}>
+        <section className="vue" style={{ flex: 1, minWidth: 0, position: 'relative' }}>
           <VueCarte geojson={geojson} dims={dims} choisi={choisi} setChoisi={setChoisi} scenarioId={scenarioId} />
+          {choisi && (
+            <aside className="panneau panneau-fiche" style={{ position: 'absolute', top: 12, left: 64, bottom: 12, width: 560, maxWidth: 'calc(100% - 320px)',
+              overflowY: 'auto', zIndex: 1000, background: '#fff', borderRadius: 12, boxShadow: '0 6px 24px rgba(0,0,0,.25)' }}>
+              <FicheCommune scenarioId={scenarioId} code={choisi} criteres={dims} medianes={medianes} onFermer={() => setChoisi(null)} />
+            </aside>
+          )}
         </section>
-        <aside className="panneau">
-          {choisi
-            ? <FicheCommune scenarioId={scenarioId} code={choisi} criteres={dims} medianes={medianes} onFermer={() => setChoisi(null)} />
-            : <Apercu lignes={lignes} setChoisi={setChoisi} />}
-        </aside>
       </div>
     </div>
   )
@@ -91,6 +96,10 @@ function VueCarte({ geojson, dims, choisi, setChoisi, scenarioId }) {
   const valeur = (p) => (affiche === 'indice' ? p.score : p.scores_dimensions?.[affiche] ?? null)
   const seuils = useMemo(() => (geojson ? calculerSeuils(geojson.features.map((f) => valeur(f.properties))) : []), [geojson, affiche])
   const titre = affiche === 'indice' ? "Indice d'enclavement" : dims.find((d) => d.code === affiche)?.libelle
+  const noteLegende = affiche === 'indice' ? '0 = accessible · 100 = très enclavé'
+    : '0 = commune la moins défavorisée de la région · 100 = la plus défavorisée'
+  const telecharger = (format) => exporterCarte({ format, geojson, valeur, seuils, titre, note: noteLegende })
+    .catch(() => alert("L'export de la carte a échoué."))
 
   return (
     <div className="zone-carte">
@@ -108,12 +117,16 @@ function VueCarte({ geojson, dims, choisi, setChoisi, scenarioId }) {
             }} />
         )}
       </FondCarte>
-      <div className="legende-flottante">
+      <div className="legende-flottante" style={{ left: 'auto', bottom: 'auto', top: 12, right: 12, width: 230 }}>
         <select value={affiche} onChange={(e) => setAffiche(e.target.value)}>
           <option value="indice">Indice global</option>
           {dims.map((d) => <option key={d.code} value={d.code}>{d.libelle}</option>)}
         </select>
         <Legende seuils={seuils} titre={titre} note="0 = accessible · 100 = très enclavé" classes />
+        <div style={{ display: 'flex', gap: 8, marginTop: 10 }}>
+          <button className="bouton petit-bouton" disabled={!geojson} onClick={() => telecharger('png')}>Télécharger la carte (PNG)</button>
+          <button className="bouton petit-bouton" disabled={!geojson} onClick={() => telecharger('svg')}>SVG</button>
+        </div>
       </div>
     </div>
   )

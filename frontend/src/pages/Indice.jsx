@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { api } from '../api.js'
 import EnTete, { Message } from '../components/EnTete.jsx'
+import AnalyseIndice from '../components/AnalyseIndice.jsx'
+import { calculerRegion, exporterRegion, poidsReference, versDonnees, pct } from '../analyseRegion.js'
 
 // Chaque choix de méthode avec une phrase qui dit ce qu'il change.
 const PONDERATIONS = {
@@ -16,13 +18,22 @@ const AGREGATIONS = {
 const TRANSFORMATIONS = { aucune: 'aucune', log: 'log(1 + x)', winsor: 'winsorisation 1 %' }
 
 // Étape 2 : choisir les critères de la matrice et la méthode, puis calculer l'indice.
-export default function Indice({ jeux, jeuId, setJeuId, dimensions, onCalcule }) {
+export default function Indice({ jeux, jeuId, setJeuId, dimensions, onCalcule, scenarios }) {
   const [criteres, setCriteres] = useState([])
   const [methode, setMethode] = useState(null)
   const [detail, setDetail] = useState(false)
   const [nom, setNom] = useState('')
   const [erreur, setErreur] = useState(null)
   const [occupe, setOccupe] = useState(false)
+  const [onglet, setOnglet] = useState('reference')
+  const [monId, setMonId] = useState(null)
+  const [fichier, setFichier] = useState(null)
+  const [nomRegion, setNomRegion] = useState('')
+  const [region, setRegion] = useState(null)   // { rep, donnees, fichier }
+  const [refPoids, setRefPoids] = useState(null)
+  const [calculRegion, setCalculRegion] = useState(false)
+  const reference = scenarios.find((s) => s.reference) ?? scenarios[0]
+  const mon = scenarios.find((s) => s.id === monId)
 
   useEffect(() => { api.methodeParDefaut().then((m) => setMethode({ ...m, ponderation: 'critic' })) }, [])  
   useEffect(() => {
@@ -35,6 +46,15 @@ export default function Indice({ jeux, jeuId, setJeuId, dimensions, onCalcule })
   const modifier = (code, champ, valeur) =>
     setCriteres((liste) => liste.map((c) => (c.code === code ? { ...c, [champ]: valeur } : c)))
 
+    async function lancerRegion() {
+    setErreur(null); setCalculRegion(true)
+    try {
+      const rep = await calculerRegion(fichier, nomRegion)
+      setRegion({ rep, donnees: versDonnees(rep), fichier })
+      if (!refPoids) setRefPoids(await poidsReference())
+    } catch (err) { setErreur(err.message) } finally { setCalculRegion(false) }
+  }
+
   async function calculer() {
     setErreur(null); setOccupe(true)
     const choisis = criteres.filter((c) => c.inclus).map((c) => ({
@@ -44,6 +64,7 @@ export default function Indice({ jeux, jeuId, setJeuId, dimensions, onCalcule })
     try {
       const rep = await api.calculer(titre, jeuId, { ...methode, criteres: choisis })
       await onCalcule(rep.scenario_id)
+      setMonId(rep.scenario_id)
     } catch (err) { setErreur(err.message) } finally { setOccupe(false) }
   }
 
@@ -86,84 +107,80 @@ export default function Indice({ jeux, jeuId, setJeuId, dimensions, onCalcule })
     </tr>
   )
 
-  return (
+    return (
     <div className="page">
-      <EnTete titre="Analyses" aide="Choisissez la matrice, les critères et la méthode, puis lancez le calcul. Le résultat s'ouvre dans l'onglet Résultats." />
-      <Message message={erreur && { type: 'erreur', texte: erreur }} onFermer={() => setErreur(null)} />
-      <div className="contenu">
-        <div className="colonne-centree">
-          <section className="carte-section">
-            <h2>1. Matrice</h2>
-            <select value={jeuId ?? ''} onChange={(e) => setJeuId(Number(e.target.value))}>
-              {jeux.map((j) => <option key={j.id} value={j.id}>{j.nom} ({j.nb_communes} communes)</option>)}
-            </select>
-          </section>
+      <EnTete titre="Analyses" aide="Analysez l'indice GeoAccess de référence, ou appliquez la même méthode à une autre région." />
 
-          <section className="carte-section">
-            <h2>2. Critères <span className="compte">{utilises} retenus</span></h2>
-            <p className="aide">Cochez les critères à utiliser. Pour chacun, dites si une valeur plus haute rend la commune plus ou moins enclavée.</p>
-            <label className="case"><input type="checkbox" checked={detail} onChange={(e) => setDetail(e.target.checked)} />
-              Afficher les réglages détaillés (thème de l'action, transformation, valeurs)</label>
-            <table className="tableau fixe">
-              <thead>
-                <tr><th></th><th>Critère</th><th>Une valeur plus haute…</th>
-                  {detail && <><th>Thème (action proposée)</th><th>Transformation</th><th className="num">min · moyenne · max</th></>}
-                  {manuel && <th>Poids</th>}</tr>
-              </thead>
-              <tbody>
-                {principaux.map(ligne)}
-                {autres.length > 0 && (
-                  <tr className="separateur"><td colSpan={9}>Autres colonnes (information, validation) : non utilisées par défaut</td></tr>
-                )}
-                {autres.map(ligne)}
-              </tbody>
-            </table>
-          </section>
+      <nav className="onglets" style={{ margin: '0 24px' }}>
+        <button className={onglet === 'reference' ? 'actif' : ''} onClick={() => setOnglet('reference')}>
+          Analyse de référence (indice GeoAccess)
+        </button>
+        <button className={onglet === 'perso' ? 'actif' : ''} onClick={() => setOnglet('perso')}>
+          Autre région
+        </button>
+      </nav>
 
-          <section className="carte-section">
-            <h2>3. Méthode</h2>
-            <Choix titre="Poids des critères" options={PONDERATIONS} valeur={methode.ponderation}
-              onChange={(v) => setMethode({ ...methode, ponderation: v })} />
-              {manuel && (
-                <button className="bouton petit-bouton" onClick={() => setMethode({ ...methode, ponderation: 'critic' })}>
-                  Revenir aux poids CRITIC
-                </button>
-              )}
-            <details className="avance">
-              <summary>Réglages avancés</summary>
-              <div className="grille-reglages">
-                <label>Mise à l'échelle
-                  <select value={methode.normalisation} onChange={(e) => setMethode({ ...methode, normalisation: e.target.value })}>
-                    <option value="minmax">Min-max (0 à 100)</option><option value="zscore">Score z</option>
-                  </select>
-                </label>
-                <label>Classes
-                  <select value={methode.classification} onChange={(e) => setMethode({ ...methode, classification: e.target.value })}>
-                    <option value="quantiles">Même nombre de communes par classe</option>
-                    <option value="seuils">Seuils fixes (0-20, 20-40…)</option>
-                  </select>
-                </label>
-                <label>Nombre de classes
-                  <select value={methode.nb_classes} onChange={(e) => setMethode({ ...methode, nb_classes: Number(e.target.value) })}>
-                    {[3, 4, 5].map((n) => <option key={n} value={n}>{n}</option>)}
-                  </select>
-                </label>
-              </div>
-            </details>
-          </section>
-
-          <div className="pied-calcul">
-            <input type="text" value={nom} onChange={(e) => setNom(e.target.value)} placeholder="Nom du résultat (facultatif)" />
-            <button className="principal" onClick={calculer} disabled={occupe || utilises < 2}>
-              {occupe ? 'Calcul…' : `Calculer l'indice (${utilises} critères)`}
-            </button>
+      {onglet === 'reference' && (
+        <div className="contenu">
+          <div className="colonne-centree">
+            <AnalyseIndice scenario={reference} />
           </div>
         </div>
-      </div>
+      )}
+
+      {onglet === 'perso' && (
+        <>
+          <Message message={erreur && { type: 'erreur', texte: erreur }} onFermer={() => setErreur(null)} />
+          <div className="contenu">
+            <div className="colonne-centree">
+              <section className="carte-section">
+                <h2>Appliquer la même méthode à une autre région</h2>
+                <p className="aide">Chargez la matrice d'une autre région avec les mêmes 7 critères (tous positifs : une valeur élevée augmente l'enclavement). La plateforme recalcule la normalisation, les poids CRITIC et l'indice avec exactement la méthode de la référence.</p>
+                <p><a href="/api/analyse/modele">Télécharger le fichier modèle (.xlsx)</a></p>
+                <div className="pied-calcul">
+                  <input type="file" accept=".xlsx,.xls,.csv" onChange={(e) => setFichier(e.target.files[0] ?? null)} />
+                  <input type="text" value={nomRegion} onChange={(e) => setNomRegion(e.target.value)} placeholder="Nom de la région (facultatif)" />
+                  <button className="principal" onClick={lancerRegion} disabled={!fichier || calculRegion}>
+                    {calculRegion ? 'Calcul…' : "Calculer l'indice"}
+                  </button>
+                </div>
+              </section>
+
+              {region && (
+                <>
+                  <section className="carte-section">
+                    <h2>{region.rep.nom} <span className="compte">{region.rep.n_communes} communes</span></h2>
+                    {region.rep.avertissements.map((a) => <p className="aide" key={a}>⚠ {a}</p>)}
+                    <p className="aide">Les poids et la normalisation sont recalculés sur les données de cette région : son indice est relatif à elle-même et n'est pas comparable à celui de la référence.</p>
+                    <button className="bouton" onClick={() => exporterRegion(region.fichier).catch((e) => setErreur(e.message))}>
+                      Exporter en Excel
+                    </button>
+                  </section>
+
+                  <section className="carte-section">
+                    <h2>Poids CRITIC : référence et cette région</h2>
+                    <table className="tableau compact">
+                      <thead><tr><th>Critère</th><th className="num">Référence</th><th className="num">Cette région</th></tr></thead>
+                      <tbody>{region.rep.poids.map((p) => (
+                        <tr key={p.code}>
+                          <td>{p.libelle}</td>
+                          <td className="num">{pct(refPoids?.find((r) => r.code === p.code)?.poids_pct)}</td>
+                          <td className="num">{pct(p.poids_pct)}</td>
+                        </tr>
+                      ))}</tbody>
+                    </table>
+                  </section>
+
+                  <AnalyseIndice donnees={region.donnees} />
+                </>
+              )}
+            </div>
+          </div>
+        </>
+      )}
     </div>
   )
 }
-
 // Un choix parmi quelques options, chacune avec sa phrase d'explication.
 function Choix({ titre, options, valeur, onChange }) {
   return (

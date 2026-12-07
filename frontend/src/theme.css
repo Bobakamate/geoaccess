@@ -60,7 +60,9 @@ button, .bouton, select, input[type=text], input[type=number] { border-color: #d
 .barre-laterale {
   width: 220px; flex-shrink: 0; display: flex; flex-direction: column;
   padding: 22px 12px 16px; color: #fff;
-  background: linear-gradient(180deg, #244B3C 0%, #1B3A2E 100%);
+  background: linear-gradient(180deg, #1B3A2E 0%, #244B3C 55%, #2F5F4B 100%);
+  position: relative;
+  overflow: hidden;
 }
 .logo-bloc { text-align: center; margin-bottom: 28px; }
 .logo-bloc img { width: 96px; height: auto; }
@@ -110,4 +112,97 @@ button, .bouton, select, input[type=text], input[type=number] { border-color: #d
   .entete-rapport { display: block; border-bottom: 3px solid #14452f; padding-bottom: 8px; margin-bottom: 16px; color: #14452f; }
   .actions-fiche { display: none; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+@media print {
+  .corps-resultats {
+    display: block !important;
+  }
+  .corps-resultats .vue {
+    position: static !important;
+  }
+  .panneau-fiche {
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+  }
+}
+
+
+.fiche .bloc-score > div {
+  border-radius: 12px;
+  border: 1px solid #d5e2d9;
+  border-top: 4px solid #2d6a4f;
+  box-shadow: 0 1px 3px rgba(20, 69, 47, .08);
+}
+.fiche .bloc-score .grand { color: #14452f; }
+
+/* 1. Indice : bloc mis en avant */
+.fiche .bloc-score > div:nth-child(1) {
+  background: linear-gradient(135deg, #14452f, #2d6a4f);
+  border-color: #14452f;
+}
+.fiche .bloc-score > div:nth-child(1) .discret { color: #cfe3d6; }
+.fiche .bloc-score > div:nth-child(1) .grand { color: #fff; }
+
+/* 2. Rang : vert clair */
+.fiche .bloc-score > div:nth-child(2) {
+  background: #eaf1ec;
+  border-top-color: #2d6a4f;
+}
+
+/* 3. Classe : sable doux */
+.fiche .bloc-score > div:nth-child(3) {
+  background: #f6f1e4;
+  border-top-color: #c9a227;
+}
+
+/* Lueur derrière les montagnes */
+/* Lueur horizontale derrière les montagnes */
+.barre-laterale::before {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 70px;
+  height: 380px;
+  background:
+    linear-gradient(0deg,
+      transparent 0%,
+      transparent 22%,
+      rgba(226, 240, 196, .50) 36%,
+      rgba(200, 228, 180, .30) 52%,
+      rgba(176, 214, 170, .12) 70%,
+      transparent 90%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Illustration de montagnes en bas de la sidebar */
+.barre-laterale::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 70px;
+  height: 300px;
+  background: url('/montagnes.svg') no-repeat bottom center / 100% 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.barre-laterale > * { position: relative; z-index: 1; }
+
+/* Région TTA lisible devant le paysage */
+.pied-lateral {
+  margin: auto -12px -16px;      /* annule le padding de la sidebar : bord gauche, bord droit et bas */
+  padding: 14px 24px 18px;       /* 12px de padding sidebar + 12px d'espace intérieur */
+  border-radius: 0;
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, .14);
+  background: rgba(12, 34, 23, .72);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  color: rgba(255, 255, 255, .92);
+  box-shadow: none;
 }

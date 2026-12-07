@@ -12,6 +12,7 @@ export const COULEUR_CLASSE = {
 }
 // Noms affichés dans la légende, dans l'ordre des 5 classes.
 export const LIBELLES = ['Très faible', 'Faible', 'Modéré', 'Élevé', 'Très élevé']
+export const LIBELLE_SANS_DONNEE = 'commune urbaine'
 // Les 4 seuils qui coupent les valeurs en 5 groupes de même taille.
 export function calculerSeuils(valeurs) {
   const v = valeurs.filter((x) => x != null).sort((a, b) => a - b)
@@ -28,7 +29,7 @@ export function couleur(valeur, seuils) {
 const arrondi = (x) => (Math.abs(x) >= 10 ? Math.round(x) : Math.round(x * 10) / 10).toLocaleString('fr-FR')
 
 // Légende d'une carte en classes. min et max : bornes extrêmes (0 et 100 pour l'indice).
-export default function Legende({ seuils, titre, min = 0, max = 100, note, sansDonnee = 'non calculé', classes = false }) {
+export default function Legende({ seuils, titre, min = 0, max = 100, note, sansDonnee = 'commune urbaine', classes = false }) {
   if (seuils.length < 4) return null
   const bornes = [min, ...seuils, max]
   return (
