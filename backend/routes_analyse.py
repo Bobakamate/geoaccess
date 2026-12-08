@@ -175,8 +175,13 @@ def _resultat_et_carte(df):
     lignes = []
     for i, r in zone.iterrows():
         d = par_ref.get(i, {})
-        lignes.append({"code": r["code_commune"] or f"osm-{i}", "nom_fr": r["nom_commune"], "province": r["province"],
-                       "region": r["region"], "score": d.get("indice"), "rang": d.get("rang"),
+        code = r["code_commune"]
+        if pd.isna(code) or not str(code).strip():
+            code = f"osm-{i}"
+        province = None if pd.isna(r["province"]) else r["province"]
+        region = None if pd.isna(r["region"]) else r["region"]
+        lignes.append({"code": code, "nom_fr": r["nom_commune"], "province": province,
+                       "region": region, "score": d.get("indice"), "rang": d.get("rang"),
                        "classe": d.get("classe", "non calculé"), "score_eg": d.get("indice_eg"),
                        "rang_eg": d.get("rang_eg"), "nom_saisi": d.get("nom_saisi"),
                        "valeurs": d.get("valeurs", {}), "geometry": r.geometry})
